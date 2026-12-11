@@ -274,7 +274,7 @@
           <div class="move">
             <div class="mname">Shredder Kick <span class="dmg">70 / 90 / 112 DMG</span></div>
             <div class="minput"><span class="arrow">↓ ↙ ←</span> + LK / MK / HK</div>
-            <div class="mnote">Quarter-circle back. Spinning kick that travels forward: Light is a short 2-hit hop, Medium goes mid-range for 3 hits, Heavy crosses the office with 4 hits. <b style="color:var(--ink)">Projectile-immune during its active spinning frames</b> — it spins straight through Memo Waves (strikes and throws still hit it, and it is not immune during startup or recovery). <b style="color:var(--ink)">Very unsafe on block:</b> if any hit is blocked it takes heavy extra recovery — −22 / −25 / −28 on block for Light / Medium / Heavy — so a blocked Shredder Kick can be punished with a heavy normal or a reversal Deadline Uppercut.</div>
+            <div class="mnote">Quarter-circle back. Spinning kick that travels forward: Light is a short 2-hit hop, Medium goes mid-range for 3 hits, Heavy crosses the office with 4 hits. <b style="color:var(--ink)">Projectile-immune during its active spinning frames</b> — it spins straight through Memo Waves (strikes and throws still hit it, and it is not immune during startup or recovery). <b style="color:var(--ink)">Very unsafe on block:</b> if any hit is blocked it takes heavy extra recovery — −22 / −25 / −28 on block for Light / Medium / Heavy — so a blocked Shredder Kick can be punished with a heavy normal or a reversal Deadline Uppercut. <b style="color:var(--ink)">It spins at head height — crouching ducks under it entirely</b>, so a crouching opponent lets it pass overhead and punishes the recovery.</div>
           </div>
           <div class="move">
             <div class="mname">Normals <span class="dmg">30 – 100 DMG</span></div>
@@ -298,8 +298,8 @@
           </div>
           <div class="move">
             <div class="mname">Cancels <span class="dmg">ON HIT OR BLOCK</span></div>
-            <div class="minput">Light <span class="arrow">→</span> Medium <span class="arrow">→</span> Heavy <span class="arrow">→</span> Special</div>
-            <div class="mnote">When a standing or crouching normal connects — on hit or block, never on whiff — press the next strength up during its recovery to cancel straight into that move: crouching LK → standing MP → standing HP, mixing punches and kicks freely. Each strength only once per string, always climbing. When a Heavy connects, do any special motion instead to cancel the Heavy into that special and end the string. Damage scales as the string grows: 100%, then 90% / 80% / 70% per extra hit (50% floor). <b style="color:var(--ink)">The timing is forgiving:</b> you don't have to wait for the hit — start the motion during the Heavy itself and finish with the button before or after it connects, and the special fires the moment the Heavy lands. Even a slightly late input works: the cancel window stays open a few frames past the end of the Heavy's recovery. Heavy normals freeze the action for 2 extra frames of hitstop on contact — on a clean hit and on block — added on top of the Hitstop value in the frame-data table. That number is the base; the +2 is not baked into it. Both fighters freeze, so the advantage doesn't change, but you get more real time to finish the motion.</div>
+            <div class="minput">Light ×3 <span class="arrow">→</span> Medium <span class="arrow">→</span> Heavy <span class="arrow">→</span> Special</div>
+            <div class="mnote">When a standing or crouching normal connects — on hit or block, never on whiff — press the next strength up during its recovery to cancel straight into that move: crouching LK → standing MP → standing HP, mixing punches and kicks freely. <b style="color:var(--ink)">Jabs and light kicks also chain into themselves:</b> spam LP or LK and each one that connects cancels into the next, up to <b style="color:var(--ink)">3 lights total</b> (LP → LP → LP, or LK → LK → LK), then climb to a Medium or Heavy to keep the string going. Medium and Heavy still only once per string. When a Heavy connects, do any special motion instead to cancel the Heavy into that special and end the string. Damage scales as the string grows: 100%, then 90% / 80% / 70% per extra hit (50% floor). <b style="color:var(--ink)">The timing is forgiving:</b> you don't have to wait for the hit — start the motion during the Heavy itself and finish with the button before or after it connects, and the special fires the moment the Heavy lands. Even a slightly late input works: the cancel window stays open a few frames past the end of the Heavy's recovery. Heavy normals freeze the action for 2 extra frames of hitstop on contact — on a clean hit and on block — added on top of the Hitstop value in the frame-data table. That number is the base; the +2 is not baked into it. Both fighters freeze, so the advantage doesn't change, but you get more real time to finish the motion.</div>
           </div>
         </section>
       </div>
@@ -309,12 +309,12 @@
         <p class="fnote">Range = hitbox reach in pixels from just in front of the fighter (longer = hits from farther away). Mediums now out-reach lights, and heavies are true long pokes. Startup = frames before the move can hit · Active = frames it can hit · Recovery = frames after the active window before you can act again. On Hit / On Block assume the move connects on its first active frame. This table is generated from the same data the game engine fights with, so the numbers are the real ones.</p>
         <div id="frameData"></div>
         <p class="fnote">* Memo Wave: the “active” phase is the projectile itself, which stays live until it hits, trades, or leaves the screen — its advantage depends on the distance it travels, so it's listed as varies. Air normals stay active until you land; their recovery is landing recovery, and advantage depends on how late in the jump they connect. Deadline Uppercut recovery includes the fall and landing.</p>
-        <p class="fnote">Cancels into: on hit or block (never on whiff), a connected Light can cancel into a Medium or Heavy normal, a Medium into a Heavy, and a Heavy into any special — Light → Medium → Heavy → Special, each strength once per string. Damage in a string scales 100% / 90% / 80% / 70% per hit, 50% floor; the Damage column lists unscaled values. Cancel inputs are buffered: a motion and button performed during the normal itself (before it connects) are stored and fire the moment it makes contact, the next chain button can likewise be pressed a little early, and the cancel window extends 8 frames past the end of recovery — a button landing in that grace still cancels with its string scaling intact. Startup / Active / Recovery / On Hit / On Block are unchanged by this. Heavy normals (standing, crouching, and jumping HP and HK) add +2 frames of hitstop on contact, on a clean hit and on block, on top of the stored Hitstop value. The Hitstop column is generated from the same rule the engine uses: other moves show the stored value (applied on hit; a non-heavy block instead freezes for 3 frames), and heavies show "base + 2", which is the freeze applied for both hit and block. The +2 is not baked into the stored numbers — those stay the single source of truth, and contactHitstop adds the bonus — so the advantage columns do not change. The extra freeze widens the practical input window.</p>
-        <p class="fnote"><b style="color:var(--ink)">Shredder Kick:</b> projectile-immune during its active frames — it spins through Memo Waves unharmed (not immune during startup or recovery, and strikes/throws still hit it). If any hit is <b style="color:var(--ink)">blocked</b>, the attacker takes extra recovery after the move: <b style="color:var(--ink)">−22 on block (Light), −25 (Medium), −28 (Heavy)</b> — punishable by a heavy normal or a reversal Deadline Uppercut. On hit it keeps its normal recovery, and whiff recovery is unchanged.</p>
+        <p class="fnote">Cancels into: on hit or block (never on whiff), a connected Light can cancel into itself (same button spammed, up to 3 lights total in the string), a Medium or Heavy normal; a Medium into a Heavy; and a Heavy into any special — Light ×3 → Medium → Heavy → Special, Medium and Heavy once per string. Damage in a string scales 100% / 90% / 80% / 70% per hit, 50% floor; the Damage column lists unscaled values. Cancel inputs are buffered: a motion and button performed during the normal itself (before it connects) are stored and fire the moment it makes contact, the next chain button can likewise be pressed a little early, and the cancel window extends 8 frames past the end of recovery — a button landing in that grace still cancels with its string scaling intact. Startup / Active / Recovery / On Hit / On Block are unchanged by this. Heavy normals (standing, crouching, and jumping HP and HK) add +2 frames of hitstop on contact, on a clean hit and on block, on top of the stored Hitstop value. The Hitstop column is generated from the same rule the engine uses: other moves show the stored value (applied on hit; a non-heavy block instead freezes for 3 frames), and heavies show "base + 2", which is the freeze applied for both hit and block. The +2 is not baked into the stored numbers — those stay the single source of truth, and contactHitstop adds the bonus — so the advantage columns do not change. The extra freeze widens the practical input window.</p>
+        <p class="fnote"><b style="color:var(--ink)">Shredder Kick:</b> projectile-immune during its active frames — it spins through Memo Waves unharmed (not immune during startup or recovery, and strikes/throws still hit it). If any hit is <b style="color:var(--ink)">blocked</b>, the attacker takes extra recovery after the move: <b style="color:var(--ink)">−22 on block (Light), −25 (Medium), −28 (Heavy)</b> — punishable by a heavy normal or a reversal Deadline Uppercut. On hit it keeps its normal recovery, and whiff recovery is unchanged. The spinning leg travels at head height, so <b style="color:var(--ink)">a crouching opponent ducks under every hit</b> — crouch, let it pass, and punish the recovery.</p>
         <p class="fnote"><b style="color:var(--ink)">Guard heights — the Guard column</b> describes <b style="color:var(--ink)">holding away</b>, the height-based guard. <b style="color:var(--ink)">Low</b> (crouching kicks only: cLK, cMK, cHK) must be crouch-blocked — hold away + Down; a standing block is hit clean. <b style="color:var(--ink)">Overhead</b> (jumping attacks: jLP–jHK) must be stand-blocked — hold away with no Down; a crouch-block is hit clean. <b style="color:var(--ink)">Mid</b> (everything else) is stopped by either away-stance. <b style="color:var(--ink)">Hold P</b> is a separate all-height guard: lows, mids, and overheads, standing or crouching, chip on specials still applies. A Perfect Parry also ignores height. There is no air block and no air parry. A wrong-height away-guard shows a LOW! or OVERHEAD! popup.</p>
         <p class="fnote"><b style="color:var(--ink)">Rounds:</b> best of 3, first to <b style="color:var(--ink)">2 round wins</b>. A round is won by KO, or by having more HP when the 99-second timer expires. <b style="color:var(--ink)">Equal HP at time-up is a draw. A double KO on the same frame is a draw.</b> Neither fighter is awarded the round, and no one strikes a win pose. Drawn rounds still count toward the 3 scheduled rounds. If someone reaches 2 wins early, the match ends. After 3 rounds, whoever has more round wins takes the match (a 1–0 from draws in the other rounds is a win). If the round wins are tied — 1–1 or 0–0 — one <b style="color:var(--ink)">sudden-death</b> round is played. Winning that round wins the match. If sudden death is also a draw, the match ends as <b style="color:var(--ink)">DRAW GAME</b>.</p>
         <p class="fnote"><b style="color:var(--ink)">Chip damage</b> on blocked specials cannot KO. The defender's HP floors at <b style="color:var(--ink)">1</b>; only a clean hit or a completed throw can take the last point. A perfect parry deals no chip.</p>
-        <p class="fnote"><b style="color:var(--ink)">Training Mode:</b> the Training Mode button (next to Start Match) makes the CPU a passive dummy — he stands idle, never blocks or attacks, and has infinite health, so strings, cancels, and throws can be practiced freely. No timer, no rounds. Exit Training returns to the title screen.</p>
+        <p class="fnote"><b style="color:var(--ink)">Training Mode:</b> the Training Mode button (next to Start Match) makes the CPU a passive dummy — he stands idle, never blocks or attacks, and has infinite health, so strings, cancels, and throws can be practiced freely. No timer, no rounds. Exit Training returns to the title screen. Training also shows the real <b style="color:var(--ink)">hitboxes and hurtboxes</b> (green = hurtbox, red = hitbox — filled red can hit right now, purple = throw range) and a <b style="color:var(--ink)">live frame-data panel</b> for your current move: startup / active / recovery, damage, guard height, on-hit and on-block advantage, and a phase bar tracking the move frame by frame.</p>
         <p class="fnote"><b style="color:var(--ink)">Defense — Parry (P):</b> perfect-parry window <b style="color:var(--ink)">3 frames</b> from the P press · tap whiff recovery <b style="color:var(--ink)">11 frames</b> total (can't block or act) · perfect parry inflicts <b style="color:var(--ink)">30 frames</b> of parry-stun on the attacker and deals 0 damage/chip to the defender · holding P past the window is a block that covers <b style="color:var(--ink)">every guard height</b> — lows, mids, and overheads (chip on specials as usual). A Perfect Parry stops anything at any height too; only throws beat P.</p>
         <p class="fnote"><b style="color:var(--ink)">Throw — LP + LK:</b> startup <b style="color:var(--ink)">5 frames</b> · grab range <b style="color:var(--ink)">60px</b> (point-blank) · damage <b style="color:var(--ink)">120</b>, unscaled, no chip · whiff recovery <b style="color:var(--ink)">25 frames</b> · <b style="color:var(--ink)">unblockable and unparryable</b> — beats holding away, holding P, a parry stance, and parry-fail recovery; does not connect on airborne, hitstun, or blockstun opponents. Forward throw is a hard knockdown in front; hold Back for a back throw that swaps sides. <b style="color:var(--ink)">Tech: press LP+LK within 10 frames of being grabbed — no damage, both pushed back</b> to mid-range at neutral, no knockdown; if the window passes, the throw completes normally. <b style="color:var(--ink)">Dash:</b> double-tap within 14 frames · 13 frames of movement at ~3× walk speed · no actions during the dash, actionable immediately after.</p>
       </section>
@@ -463,7 +463,7 @@ function makeFighter(x, suit, pants, tie, isCPU, tag){
     thrownDown: false, thrownBounced: false, downT: 0,
     lastFwdTap: -9999, lastBackTap: -9999, prevToward: false, prevAway: false, towardEdge: false, awayEdge: false,
     fbCd: 0, dpCd: 0, jumpCd: 0,
-    chainUsed: { L:false, M:false, H:false }, chainLast: null, stringHits: 0, specFactor: 1,
+    chainUsed: { L:false, M:false, H:false }, chainLast: null, lightChain: 0, stringHits: 0, specFactor: 1,
     bufferedSpecial: null, bufferedChain: null, earlyBtn: null, cancelGrace: null,
     grabFr: -9999,
     ai: { nextThink: 0, plan: 'wait', blockUntil: 0, blockLow: false, airAtkAt: 0, didAirAtk: false, chainFor: -1, chainWill: false, parryHoldUntil: -1, parryRolledFor: -1, techWill: false, techAt: -1 }
@@ -517,17 +517,17 @@ function visibleRect(){
    hs/bs = hitstun/blockstun inflicted; range/h = hitbox reach / height. */
 const ATK = {
   /* standing */
-  sLP: { label:'Standing LP', startup:4,  active:3, recovery:7,  dmg:30,  hs:12, bs:7,  push:3,  range:54, h:76, hitstop:4, cancel:'Medium, Heavy' },
+  sLP: { label:'Standing LP', startup:4,  active:3, recovery:7,  dmg:30,  hs:12, bs:7,  push:3,  range:54, h:76, hitstop:4, cancel:'Light ×3, Medium, Heavy' },
   sMP: { label:'Standing MP', startup:6,  active:4, recovery:12, dmg:60,  hs:17, bs:10, push:5,  range:78, h:80, hitstop:6, cancel:'Heavy' },
   sHP: { label:'Standing HP', startup:10, active:5, recovery:20, dmg:90,  hs:22, bs:13, push:11, range:96, h:82, hitstop:11, cancel:'Special' },
-  sLK: { label:'Standing LK', startup:5,  active:4, recovery:10, dmg:40,  hs:14, bs:8,  push:4,  range:56, h:50, hitstop:4, cancel:'Medium, Heavy' },
+  sLK: { label:'Standing LK', startup:5,  active:4, recovery:10, dmg:40,  hs:14, bs:8,  push:4,  range:56, h:50, hitstop:4, cancel:'Light ×3, Medium, Heavy' },
   sMK: { label:'Standing MK', startup:8,  active:4, recovery:15, dmg:70,  hs:19, bs:11, push:7,  range:83, h:56, hitstop:6, cancel:'Heavy' },
   sHK: { label:'Standing HK', startup:12, active:5, recovery:22, dmg:100, hs:24, bs:14, push:12, range:102, h:60, hitstop:11, cancel:'Special' },
   /* crouching */
-  cLP: { label:'Crouching LP', startup:4,  active:3, recovery:8,  dmg:30,  hs:12, bs:7,  push:3,  range:52, h:36, hitstop:4, cancel:'Medium, Heavy' },
+  cLP: { label:'Crouching LP', startup:4,  active:3, recovery:8,  dmg:30,  hs:12, bs:7,  push:3,  range:52, h:36, hitstop:4, cancel:'Light ×3, Medium, Heavy' },
   cMP: { label:'Crouching MP', startup:6,  active:4, recovery:13, dmg:60,  hs:17, bs:10, push:5,  range:75, h:40, hitstop:6, cancel:'Heavy' },
   cHP: { label:'Crouching HP', startup:9,  active:5, recovery:19, dmg:85,  hs:21, bs:12, push:9,  range:90, h:46, hitstop:10, cancel:'Special' },
-  cLK: { label:'Crouching LK', startup:5,  active:4, recovery:11, dmg:40,  hs:14, bs:8,  push:4,  range:56, h:22, hitstop:4, low:true, cancel:'Medium, Heavy' },
+  cLK: { label:'Crouching LK', startup:5,  active:4, recovery:11, dmg:40,  hs:14, bs:8,  push:4,  range:56, h:22, hitstop:4, low:true, cancel:'Light ×3, Medium, Heavy' },
   cMK: { label:'Crouching MK', startup:7,  active:4, recovery:14, dmg:60,  hs:17, bs:10, push:6,  range:81, h:24, hitstop:5, low:true, cancel:'Heavy' },
   cHK: { label:'Crouching HK (sweep)', startup:10, active:5, recovery:24, dmg:90, hs:26, bs:12, push:10, range:99, h:22, hitstop:10, low:true, sweep:true, cancel:'Special' },
   /* jumping — active until landing; recovery = landing recovery.
@@ -559,8 +559,12 @@ const ACTIONABLE = s => s==='idle' || s==='walkf' || s==='walkb' || s==='crouch'
 /* ---------------- cancel system (on contact: hit OR block, never whiff) ----------------
    Chain: Light -> Medium -> Heavy -> Special. A ground normal that makes
    contact can cancel its remaining recovery into the next strength up
-   (punch <-> kick cross allowed; each strength once per string, strictly
-   ascending). A Heavy that makes contact can cancel into any special.
+   (punch <-> kick cross allowed; Medium/Heavy once per string, strictly
+   ascending past Light). Exception: a Light (jab or light kick) can also
+   cancel into ITSELF — same button spammed — up to LIGHT_CHAIN_MAX lights
+   total in the string (LP x3 or LK x3, stance may change), then it must
+   climb to Medium/Heavy or end. A Heavy that makes contact can cancel
+   into any special.
    Specials cancel into nothing. Damage scales per contact in the string:
    100% / 90% / 80% / 70% ... floor 50%.
    LENIENCY (why Heavy -> Special used to feel hard, and the fix): a motion
@@ -601,6 +605,7 @@ function contactHitstop(base, heavy){
   return (base || 0) + (heavy ? HEAVY_NORMAL_HITSTOP : 0);
 }
 const CANCEL_GRACE = 8;      // frames past recovery a contacted normal can still cancel
+const LIGHT_CHAIN_MAX = 3;   // max lights in one string when spamming jab / light kick
 const EARLY_BTN_WINDOW = 14; // a button pressed this early can still pair with its motion
 
 /* ---------------- parry (P) ----------------
@@ -650,12 +655,28 @@ function clearCancelBuffers(f){
 function resetChain(f){
   f.chainUsed = { L:false, M:false, H:false };
   f.chainLast = null;
+  f.lightChain = 0;
   f.stringHits = 0;
   clearCancelBuffers(f);
   // NOTE: f.cancelGrace is deliberately NOT cleared here — resetChain runs
   // every frame in actionable states, which is exactly where the grace
   // window lives. Grace expires by frame count (and any hitstun outlasts
   // it), and starting any new move clears it.
+}
+/* Can this press continue the chain from a normal of strength `fromStr`
+   and limb `fromLimb` ('P'/'K')? Climbing (Light->Medium->Heavy, punch/kick
+   cross allowed, each of Medium/Heavy once) always can; a Light can also
+   repeat itself — same limb only, so LP+LK throw inputs never sneak in —
+   until LIGHT_CHAIN_MAX lights have been thrown in this string. Returns
+   { limb, str } for the next move, or null. Punch wins ties, as before. */
+function chainStep(fromStr, fromLimb, ps, ks, chainUsed, lightChain){
+  const rank = STR_RANK[fromStr] || 0;
+  const ok = (str, limb) => !!str && (
+    (STR_RANK[str] > rank && !chainUsed[str]) ||
+    (fromStr === 'L' && str === 'L' && limb === fromLimb && lightChain < LIGHT_CHAIN_MAX));
+  if (ok(ps, 'P')) return { limb:'P', str: ps };
+  if (ok(ks, 'K')) return { limb:'K', str: ks };
+  return null;
 }
 /* Which special, if any, do this frame's button presses + the recent
    direction history add up to? DP has priority over QCF (shared inputs). */
@@ -708,16 +729,17 @@ function tryGraceCancel(f){
     if (intent.kind === 'fb' && !fbAvailable(f)) return false; // keep the grace alive
     f.stringHits = g.stringHits;
     f.chainUsed = Object.assign({}, g.chainUsed);
+    f.lightChain = g.lightChain || 0;
     f.cancelGrace = null;
     fireSpecialIntent(f, intent);
     return true;
   }
-  let nextKey = null;
-  if (ps && STR_RANK[ps] > rank && !g.chainUsed[ps]) nextKey = (f.inp.d ? 'c' : 's') + ps + 'P';
-  else if (ks && STR_RANK[ks] > rank && !g.chainUsed[ks]) nextKey = (f.inp.d ? 'c' : 's') + ks + 'K';
-  if (!nextKey) return false;
+  const step = chainStep(g.strength, g.limb, ps, ks, g.chainUsed, g.lightChain || 0);
+  if (!step) return false;
+  const nextKey = (f.inp.d ? 'c' : 's') + step.str + step.limb;
   f.stringHits = g.stringHits;
   f.chainUsed = Object.assign({}, g.chainUsed);
+  f.lightChain = g.lightChain || 0;
   f.cancelGrace = null;
   startAttack(f, nextKey);
   return true;
@@ -828,6 +850,7 @@ function startAttack(f, key){
   const str = key[1]; // L / M / H
   f.chainUsed[str] = true;
   f.chainLast = str;
+  if (str === 'L') f.lightChain++; // jab / light-kick self-chain budget (LIGHT_CHAIN_MAX)
   f.cancelGrace = null; clearCancelBuffers(f); // a new move consumes any buffered/grace cancel
   f.state = 'attack'; f.t = 0;
   // damage is scaled by how many contacts have already landed in this string
@@ -869,7 +892,10 @@ function startShredder(f, str){
   f.specDef = def;
   f.shredBlocked = false;
   f.specFactor = scaleForIndex(f.stringHits);
-  f.atk = { id: ++atkSeq, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: 58, h: 56, hitstop: def.hitstop, hitsAt: def.hitsAt.slice(), hitMarks: {} };
+  // h: 110 puts the spinning leg at head height (box spans 98-122px up):
+  // it connects on a standing opponent (hurtbox top 128) but passes clean
+  // over a crouching one (hurtbox top 96) — crouching ducks under it.
+  f.atk = { id: ++atkSeq, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: 58, h: 110, hitstop: def.hitstop, hitsAt: def.hitsAt.slice(), hitMarks: {} };
   sfx.whiff();
 }
 /* Shredder Kick is projectile-immune only while spinning in its active
@@ -1098,15 +1124,41 @@ function resolveHit(att, def, opt){
   }
   return 'hit';
 }
+/* The exact rectangle an attack can hit with, or null when the fighter
+   has no attack out. Single source for hit detection AND the training
+   hitbox display, so the boxes training shows are the boxes the engine
+   tests. `active` = the box can connect this frame. */
+function attackBox(f){
+  const a = f.atk;
+  if (!a) return null;
+  if (f.state === 'attack' || (f.state === 'air' && a.air)){
+    const t = f.state === 'air' ? f.atkT : f.t;
+    const active = f.state === 'air' ? t >= a.startup
+                                     : (t >= a.startup && t < a.startup + a.active);
+    const hx0 = f.facing > 0 ? f.x + 18 : f.x - 18 - a.range;
+    return { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - 20, y1: f.y - a.h + 20, active };
+  }
+  if (f.state === 'special' && f.kind === 'dp' && f.specDef){
+    const sd = f.specDef;
+    const hx0 = f.facing > 0 ? f.x + 8 : f.x - 8 - a.range;
+    return { x0: hx0, x1: hx0 + a.range, y0: f.y - 170, y1: f.y - 30,
+             active: f.t >= sd.startup && f.t < sd.startup + sd.active && !a.hitDone };
+  }
+  if (f.state === 'special' && f.kind === 'shred' && f.specDef){
+    const win = a.hitsAt.findIndex(h => f.t >= h && f.t < h + 4);
+    const hx0 = f.facing > 0 ? f.x + 14 : f.x - 14 - a.range;
+    // half-height 12 around h=110: box bottom sits at 98px, above the
+    // crouching hurtbox top (96) — a crouch ducks under every hit.
+    return { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - 12, y1: f.y - a.h + 12,
+             active: win >= 0 && !a.hitMarks[win], win };
+  }
+  return null;
+}
 function tryAttackHit(f){
   const foe = foeOf(f), a = f.atk;
   if (!a || a.hitDone) return;
-  const inActive = f.state === 'attack'
-    ? (f.t >= a.startup && f.t < a.startup + a.active)
-    : (f.state === 'air' && f.atkT >= a.startup);
-  if (!inActive) return;
-  const hx0 = f.facing > 0 ? f.x + 18 : f.x - 18 - a.range;
-  const box = { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - 20, y1: f.y - a.h + 20 };
+  const box = attackBox(f);
+  if (!box || !box.active) return;
   const hr = hurtRect(foe);
   if (box.x1 > hr.x0 && box.x0 < hr.x1 && box.y1 > hr.y0 && box.y0 < hr.y1 && foe.state !== 'ko'){
     a.hitDone = true;
@@ -1122,28 +1174,19 @@ function tryAttackHit(f){
 function trySpecialHit(f){
   const foe = foeOf(f), a = f.atk;
   if (!a || foe.state === 'ko') return;
+  const box = attackBox(f);
+  if (!box || !box.active) return;
   const hr = hurtRect(foe);
+  if (!(box.x1 > hr.x0 && box.x0 < hr.x1 && box.y1 > hr.y0 && box.y0 < hr.y1)) return;
   if (f.kind === 'dp'){
-    const sd = f.specDef;
-    if (f.t < sd.startup || f.t >= sd.startup + sd.active || a.hitDone) return;
-    const hx0 = f.facing > 0 ? f.x + 8 : f.x - 8 - a.range;
-    const box = { x0: hx0, x1: hx0 + a.range, y0: f.y - 170, y1: f.y - 30 };
-    if (box.x1 > hr.x0 && box.x0 < hr.x1 && box.y1 > hr.y0 && box.y0 < hr.y1){
-      a.hitDone = true;
-      const res = resolveHit(f, foe, { dmg: a.dmg, hs: a.hs, bs: a.bs, push: a.push, launch: true, hitstop: a.hitstop, hx: foe.x, hy: f.y - 110, chip: sd.chip });
-      if (res === 'hit' || res === 'block') f.stringHits++;
-    }
+    a.hitDone = true;
+    const res = resolveHit(f, foe, { dmg: a.dmg, hs: a.hs, bs: a.bs, push: a.push, launch: true, hitstop: a.hitstop, hx: foe.x, hy: f.y - 110, chip: f.specDef.chip });
+    if (res === 'hit' || res === 'block') f.stringHits++;
   } else if (f.kind === 'shred'){
-    const win = a.hitsAt.findIndex(h => f.t >= h && f.t < h + 4);
-    if (win < 0 || a.hitMarks[win]) return;
-    const hx0 = f.facing > 0 ? f.x + 14 : f.x - 14 - a.range;
-    const box = { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - 22, y1: f.y - a.h + 22 };
-    if (box.x1 > hr.x0 && box.x0 < hr.x1 && box.y1 > hr.y0 && box.y0 < hr.y1){
-      a.hitMarks[win] = true;
-      const res = resolveHit(f, foe, { dmg: a.dmg, hs: a.hs, bs: a.bs, push: a.push, hitstop: a.hitstop, hx: foe.x - foe.facing * 8, hy: f.y - 60, chip: f.specDef.chip });
-      if (res === 'block') f.shredBlocked = true; // any blocked hit arms the extra recovery penalty
-      if (res === 'hit' || res === 'block') f.stringHits++;
-    }
+    a.hitMarks[box.win] = true;
+    const res = resolveHit(f, foe, { dmg: a.dmg, hs: a.hs, bs: a.bs, push: a.push, hitstop: a.hitstop, hx: foe.x - foe.facing * 8, hy: f.y - a.h, chip: f.specDef.chip });
+    if (res === 'block') f.shredBlocked = true; // any blocked hit arms the extra recovery penalty
+    if (res === 'hit' || res === 'block') f.stringHits++;
   }
 }
 
@@ -1345,8 +1388,8 @@ function updateFighter(f){
         if (paired){ f.bufferedSpecial = Object.assign({ atkId: a.id, fr: frame }, paired); f.earlyBtn = null; }
       }
     } else {
-      if (psB && STR_RANK[psB] > curRank && !f.chainUsed[psB]) f.bufferedChain = { limb:'P', str: psB, atkId: a.id, fr: frame };
-      else if (ksB && STR_RANK[ksB] > curRank && !f.chainUsed[ksB]) f.bufferedChain = { limb:'K', str: ksB, atkId: a.id, fr: frame };
+      const step = chainStep(a.strength, a.key[2], psB, ksB, f.chainUsed, f.lightChain);
+      if (step) f.bufferedChain = { limb: step.limb, str: step.str, atkId: a.id, fr: frame };
     }
     /* --- cancel window: opens on contact (hit or block), never on whiff,
            and stays open through the end of the move's recovery. On-time
@@ -1358,12 +1401,15 @@ function updateFighter(f){
         const intent = (f.bufferedSpecial && f.bufferedSpecial.atkId === a.id) ? f.bufferedSpecial : null;
         if (intent && fireSpecialIntent(f, intent)) return;
       } else {
-        // Light/Medium -> next strength up (punch <-> kick cross allowed,
-        // strictly ascending, each strength once per string)
-        let nextKey = null;
-        if (psB && STR_RANK[psB] > curRank && !f.chainUsed[psB]) nextKey = (f.inp.d ? 'c' : 's') + psB + 'P';
-        else if (ksB && STR_RANK[ksB] > curRank && !f.chainUsed[ksB]) nextKey = (f.inp.d ? 'c' : 's') + ksB + 'K';
-        else if (f.bufferedChain && f.bufferedChain.atkId === a.id && STR_RANK[f.bufferedChain.str] > curRank && !f.chainUsed[f.bufferedChain.str]) nextKey = (f.inp.d ? 'c' : 's') + f.bufferedChain.str + f.bufferedChain.limb;
+        // Light/Medium -> next strength up (punch <-> kick cross allowed),
+        // or a Light into itself up to LIGHT_CHAIN_MAX when spamming it
+        let step = chainStep(a.strength, a.key[2], psB, ksB, f.chainUsed, f.lightChain);
+        if (!step && f.bufferedChain && f.bufferedChain.atkId === a.id)
+          step = chainStep(a.strength, a.key[2],
+            f.bufferedChain.limb === 'P' ? f.bufferedChain.str : null,
+            f.bufferedChain.limb === 'K' ? f.bufferedChain.str : null,
+            f.chainUsed, f.lightChain);
+        const nextKey = step ? (f.inp.d ? 'c' : 's') + step.str + step.limb : null;
         if (nextKey){ startAttack(f, nextKey); return; }
       }
     }
@@ -1376,7 +1422,9 @@ function updateFighter(f){
           expires: frame + CANCEL_GRACE,
           stringHits: f.stringHits,
           chainUsed: Object.assign({}, f.chainUsed),
+          lightChain: f.lightChain,
           strength: a.strength,
+          limb: a.key[2],
           atkId: a.id,
           earlyBtn: (f.earlyBtn && f.earlyBtn.atkId === a.id) ? Object.assign({}, f.earlyBtn) : null
         };
@@ -2695,7 +2743,7 @@ function drawAnnounce(){
     ctx.fillText('Beat your burgundy mirror in a best-of-3. Two guards, used separately.', W / 2, 308);
     ctx.fillText('Hold away: standing stops overheads and mids, crouch stops lows and mids.', W / 2, 330);
     ctx.fillText('Equal HP at time-up, or a same-frame double KO, draws the round. Tied after 3 rounds: one sudden-death round.', W / 2, 352);
-    ctx.fillText('Chain on hit or block: Light → Medium → Heavy → Special.', W / 2, 374);
+    ctx.fillText('Chain on hit or block: Light ×3 (spam jab / light kick) → Medium → Heavy → Special.', W / 2, 374);
     ctx.fillText('Hold P: all-height guard, chip still applies. Tap within 3 frames to Perfect Parry. Throws beat both.', W / 2, 396);
     ctx.fillText('LP+LK throws — beats block and parry. Double-tap a direction to dash.', W / 2, 418);
     const pulse = 0.75 + Math.sin(frame * 0.08) * 0.25;
@@ -2725,6 +2773,108 @@ function drawAnnounce(){
   }
 }
 
+/* ------- training mode: hitboxes + live frame data -------
+   Boxes are the engine's real rectangles: hurtRect for hurtboxes,
+   attackBox for hitboxes, the throw's 60px grab reach, and the memo's
+   collision point. Frame data reads the same ATK / SPECIALS / THROW
+   numbers the table below the game is generated from. */
+function drawTrainingBoxes(){
+  const lw = 1.6 / cam.zoom;
+  const drawBox = (b, fill, stroke) => {
+    if (fill){ ctx.fillStyle = fill; ctx.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); }
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw;
+    ctx.strokeRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+  };
+  for (const f of FIGHTERS){
+    if (f.state !== 'ko')
+      drawBox(hurtRect(f), 'rgba(57,194,165,.16)', 'rgba(57,194,165,.9)');
+    const b = attackBox(f);
+    if (b) drawBox(b, b.active ? 'rgba(229,72,77,.38)' : null,
+                      b.active ? '#e5484d' : 'rgba(229,72,77,.45)');
+    if (f.state === 'throw' && !f.throwHit){
+      const gx0 = f.facing > 0 ? f.x : f.x - THROW.range;
+      const live = f.t >= THROW.startup && f.t < THROW.startup + THROW.active;
+      drawBox({ x0: gx0, x1: gx0 + THROW.range, y0: f.y - 128, y1: f.y },
+              live ? 'rgba(167,139,250,.35)' : null,
+              live ? '#a78bfa' : 'rgba(167,139,250,.45)');
+    }
+  }
+  for (const pr of projectiles)
+    drawBox({ x0: pr.x - 6, x1: pr.x + 6, y0: pr.y - 3, y1: pr.y + 3 },
+            'rgba(229,72,77,.38)', '#e5484d');
+}
+let trainLastMove = null; // {def, key, t, live} — persists after the move ends
+function trainMoveInfo(){
+  const f = P1;
+  if (f.state === 'attack' && f.atk)
+    return { def: ATK[f.atk.key], key: f.atk.key, t: f.t, live: true };
+  if (f.state === 'air' && f.atk)
+    return { def: ATK[f.atk.key], key: f.atk.key, t: f.atkT, live: true };
+  if (f.state === 'special' && f.specDef){
+    const key = Object.keys(SPECIALS).find(k => SPECIALS[k] === f.specDef);
+    return { def: f.specDef, key, t: f.t, live: true };
+  }
+  if (f.state === 'throw')
+    return { def: THROW, key: 'throw', t: f.t, live: true };
+  return null;
+}
+function drawTrainingFrameData(){
+  const cur = trainMoveInfo();
+  if (cur) trainLastMove = cur;
+  else if (trainLastMove) trainLastMove.live = false;
+  const m = trainLastMove;
+  const px = 16, py = H - 122, pw = 452, ph = 106;
+  ctx.fillStyle = 'rgba(6,10,16,.72)'; rr(px, py, pw, ph, 8); ctx.fill();
+  ctx.strokeStyle = 'rgba(57,194,165,.45)'; ctx.lineWidth = 1.5; rr(px, py, pw, ph, 8); ctx.stroke();
+  ctx.textAlign = 'left';
+  if (!m){
+    ctx.font = '700 17px "Barlow Condensed", sans-serif'; ctx.fillStyle = '#ece9e0';
+    ctx.fillText('FRAME DATA', px + 14, py + 26);
+    ctx.font = '500 13px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.65)';
+    ctx.fillText('Throw out a move — its frame data shows here.', px + 14, py + 48);
+  } else {
+    const d = m.def;
+    // phase lengths for the bar; air active / projectile are open-ended,
+    // shown capped so the bar stays readable
+    const su = d.startup;
+    const act = d.air ? 24 : (d.active == null ? 10 : d.active);
+    const rec = d.hitsAt ? d.total - su - act : d.recovery;
+    const total = su + act + rec;
+    const t = Math.min(m.t, total);
+    const phase = !m.live ? 'DONE' : (t < su ? 'STARTUP' : (t < su + act ? 'ACTIVE' : 'RECOVERY'));
+    const guard = m.key === 'throw' ? 'Unblockable' : (d.low ? 'Low' : (d.overhead ? 'Overhead' : 'Mid'));
+    let onHit = advStr(d, false), onBlock = advStr(d, true);
+    if (d.sweep && !d.air) onHit = 'Knockdown';
+    if (m.key && m.key[0] === 'd' && m.key[1] === 'p') onHit = 'Launch';
+    if (m.key === 'throw'){ onHit = 'Knockdown'; onBlock = 'Unblockable'; }
+    ctx.font = '700 19px "Barlow Condensed", sans-serif'; ctx.fillStyle = '#ece9e0';
+    ctx.fillText(d.label.toUpperCase() + (d.input ? '   ' + d.input : ''), px + 14, py + 25);
+    ctx.font = '600 13px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.85)';
+    const actTxt = d.air ? 'till land' : (d.active == null ? 'projectile' : d.active);
+    ctx.fillText('Startup ' + su + ' · Active ' + actTxt + ' · Recovery ' + d.recovery +
+                 ' · Dmg ' + (d.dmgLabel || d.dmg) + ' · Guard ' + guard +
+                 ' · On hit ' + onHit + ' · On block ' + onBlock, px + 14, py + 46);
+    // phase bar: startup / active / recovery, marker at the current frame
+    const bx = px + 14, bw = pw - 28, by = py + 58, bh = 12;
+    const seg = (from, len, color) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(bx + bw * from / total, by, Math.max(2, bw * len / total - 1), bh);
+    };
+    seg(0, su, '#5b7fa6'); seg(su, act, '#e5484d'); seg(su + act, rec, '#4a4f5a');
+    if (m.live){
+      const mx = bx + bw * t / total;
+      ctx.fillStyle = '#fff'; ctx.fillRect(mx - 1, by - 3, 2, bh + 6);
+    }
+    ctx.font = '700 12px "Barlow", sans-serif';
+    ctx.fillStyle = phase === 'ACTIVE' ? '#ff8a8e' : 'rgba(236,233,224,.75)';
+    ctx.fillText(phase + (m.live ? ' · frame ' + m.t + ' / ' + total : ''), bx, by + bh + 16);
+  }
+  ctx.font = '500 11px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.5)';
+  ctx.textAlign = 'right';
+  ctx.fillText('green hurtbox · red hitbox (filled = can hit now) · purple throw', px + pw - 12, py + ph - 9);
+  ctx.textAlign = 'left';
+}
+
 /* ------- main loop: fixed 60fps timestep ------- */
 function render(){
   ctx.save();
@@ -2743,8 +2893,10 @@ function render(){
   for (const f of order) drawFighter(f);
   drawParticles();
   drawParryFx();
+  if (trainingMode) drawTrainingBoxes();
   ctx.restore();
   drawHUD();
+  if (trainingMode) drawTrainingFrameData();
   drawCombo();
   drawAnnounce();
 }
