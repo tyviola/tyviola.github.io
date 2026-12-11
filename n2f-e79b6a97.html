@@ -206,7 +206,7 @@
           <h1><span class="nine">Nine</span> to Fight</h1>
           <p>Clock in. Fight out. A Street Fighter–style office brawler — prototype build.</p>
         </div>
-        <div class="badge">Prototype · 1 Character</div>
+        <div class="badge">Prototype · 2 Characters</div>
       </header>
 
       <div class="stage-frame">
@@ -214,7 +214,7 @@
       </div>
 
       <div class="under-canvas">
-        <div class="hint"><b>Enter</b> or the button starts the match. First to win <b>2 rounds</b> takes it. A timeout at equal HP, or a double KO on the same frame, is a <b>draw</b> — neither fighter gets the round. Still tied after 3 rounds, one sudden-death round is played; if that draws too, the match is a draw. Round timer: <b>99</b>. <b>Training Mode</b> gives you a passive dummy with infinite health.</div>
+        <div class="hint"><b>Enter</b> or the button opens <b>character select</b> — pick Hiro Tanaka or Mei Chen; the CPU (or training dummy) is the other character. In a match, <b>↑ / ↓</b> on the select screen sets CPU difficulty: Beginner, Intermediate, or Hard. First to win <b>2 rounds</b> takes it. A timeout at equal HP, or a double KO on the same frame, is a <b>draw</b> — neither fighter gets the round. Still tied after 3 rounds, one sudden-death round is played; if that draws too, the match is a draw. Round timer: <b>99</b>. <b>Training Mode</b> gives you the other character as a passive dummy with infinite health.</div>
         <div class="btn-row">
           <button class="action" id="startBtn" type="button">▶ Start Match</button>
           <button class="action secondary" id="trainingBtn" type="button">Training Mode</button>
@@ -253,9 +253,10 @@
             <tr><td class="keys"><kbd>J</kbd>+<kbd>U</kbd></td><td class="desc"><b style="color:var(--ink)">Throw (LP + LK)</b> — point-blank grab that beats blocking and parrying opponents; it cannot be blocked or parried. Hold <b style="color:var(--ink)">Back</b> (away) as it connects for a back throw that swaps sides. Whiffs if you're not close, and the whiff is punishable. <b style="color:var(--ink)">Throw tech:</b> if you're the one grabbed, press <b style="color:var(--ink)">LP + LK</b> within <b style="color:var(--ink)">10 frames</b> of the grab to break it — no damage, both fighters pushed apart</td></tr>
             <tr><td class="keys"><kbd>D</kbd><kbd>D</kbd> / <kbd>A</kbd><kbd>A</kbd></td><td class="desc"><b style="color:var(--ink)">Dash</b> — double-tap toward the opponent to dash in, double-tap away to dash back. You can't attack mid-dash, but you can act — or block, if you're still holding away — the moment it ends</td></tr>
             <tr><td class="keys"><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></td><td class="desc">Light / Medium / Heavy <b style="color:var(--ink)">Punch</b> — the button also picks the strength of punch specials</td></tr>
-            <tr><td class="keys"><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd></td><td class="desc">Light / Medium / Heavy <b style="color:var(--ink)">Kick</b> — the button also picks the strength of the Shredder Kick</td></tr>
+            <tr><td class="keys"><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd></td><td class="desc">Light / Medium / Heavy <b style="color:var(--ink)">Kick</b> — the button also picks the strength of the quarter-circle-back kick special</td></tr>
             <tr><td class="keys">Crouch / air + attack</td><td class="desc">Every punch and kick has a standing, crouching, and jumping version — 18 normals in all</td></tr>
-            <tr><td class="keys"><kbd>Enter</kbd></td><td class="desc">Start match / rematch</td></tr>
+            <tr><td class="keys"><kbd>Enter</kbd></td><td class="desc">Character select / confirm pick / rematch (same characters)</td></tr>
+            <tr><td class="keys"><kbd>◀</kbd><kbd>▶</kbd> · <kbd>▲</kbd><kbd>▼</kbd></td><td class="desc">On the select screen: left/right picks the character, up/down sets CPU difficulty (match only) — or tap a card / difficulty pill</td></tr>
           </table>
         </section>
 
@@ -279,7 +280,7 @@
           <div class="move">
             <div class="mname">Normals <span class="dmg">30 – 100 DMG</span></div>
             <div class="minput">6 buttons × standing / crouching / jumping</div>
-            <div class="mnote">Lights are fast and safe but short. Mediums reach noticeably farther, and heavies are true pokes — standing HP/HK hit from well outside jab range, so they are slow and hurt. <b style="color:var(--ink)">Holding away</b> is the height-based guard: crouching kicks hit low and beat a standing guard; jumping attacks hit overhead and beat a crouch guard; everything else is a mid. <b style="color:var(--ink)">Hold P</b> is a separate all-height guard. One air normal per jump. You cannot block in the air. Health is 1,000.</div>
+            <div class="mnote">Lights are fast and safe but short. Mediums reach noticeably farther, and heavies are true pokes — standing HP/HK hit from well outside jab range, so they are slow and hurt. <b style="color:var(--ink)">Holding away</b> is the height-based guard: crouching kicks hit low and beat a standing guard; jumping attacks hit overhead and beat a crouch guard; everything else is a mid. <b style="color:var(--ink)">Hold P</b> is a separate all-height guard. One air normal per jump. You cannot block in the air. Hiro has 1,000 health; Mei has 950.</div>
           </div>
           <div class="move">
             <div class="mname">Perfect Parry <span class="dmg">30F STUN</span></div>
@@ -302,25 +303,49 @@
             <div class="mnote">When a standing or crouching normal connects — on hit or block, never on whiff — press the next strength up during its recovery to cancel straight into that move: crouching LK → standing MP → standing HP, mixing punches and kicks freely. <b style="color:var(--ink)">Jabs and light kicks also chain into themselves:</b> spam LP or LK and each one that connects cancels into the next, up to <b style="color:var(--ink)">3 lights total</b> (LP → LP → LP, or LK → LK → LK), then climb to a Medium or Heavy to keep the string going. Medium and Heavy still only once per string. When a Heavy connects, do any special motion instead to cancel the Heavy into that special and end the string. Damage scales as the string grows: 100%, then 90% / 80% / 70% per extra hit (50% floor). <b style="color:var(--ink)">The timing is forgiving:</b> you don't have to wait for the hit — start the motion during the Heavy itself and finish with the button before or after it connects, and the special fires the moment the Heavy lands. Even a slightly late input works: the cancel window stays open a few frames past the end of the Heavy's recovery. Heavy normals freeze the action for 2 extra frames of hitstop on contact — on a clean hit and on block — added on top of the Hitstop value in the frame-data table. That number is the base; the +2 is not baked into it. Both fighters freeze, so the advantage doesn't change, but you get more real time to finish the motion.</div>
           </div>
         </section>
+        <section class="card">
+          <h2>Move List <span>— Mei Chen, “The Auditor”</span></h2>
+          <div class="move">
+            <div class="mname">Sticky-Note Wave <span class="dmg">50 / 55 / 65 DMG</span></div>
+            <div class="minput"><span class="arrow">↓ ↘ →</span> + LP / MP / HP</div>
+            <div class="mnote">Quarter-circle forward. A slow pink sticky note that hangs on screen and controls space while Mei walks in behind it — noticeably slower than Hiro's Memo Wave at every strength, and a little weaker. One on screen at a time; projectiles trade with each other.</div>
+          </div>
+          <div class="move">
+            <div class="mname">Escalation Kick <span class="dmg">80 / 95 / 115 DMG</span></div>
+            <div class="minput"><span class="arrow">→ ↓ ↘</span> + LP / MP / HP</div>
+            <div class="mnote">Dragon-punch motion, but the weapon is her leg: a rising kick with an invulnerable startup window (7 / 10 / 14 frames by strength) that launches. Slightly weaker and a touch less invulnerable than Hiro's Deadline Uppercut, with a wider hitbox.</div>
+          </div>
+          <div class="move">
+            <div class="mname">Lightning Legs <span class="dmg">12 × 5 / 7 / 9 DMG</span></div>
+            <div class="minput"><span class="arrow">↓ ↙ ←</span> + LK / MK / HK</div>
+            <div class="mnote">Quarter-circle back. A stationary barrage of rapid kicks (Light 5 hits, Medium 7, Heavy 9) that inches forward to stay glued to the opponent. Big chip if blocked — 3 per hit — but <b style="color:var(--ink)">very unsafe on block</b> (−14 / −16 / −18), it hits at mid height so <b style="color:var(--ink)">crouching does not duck it</b>, and it is <b style="color:var(--ink)">not projectile-immune</b>: a Memo Wave stops it cold.</div>
+          </div>
+          <div class="move">
+            <div class="mname">Normals <span class="dmg">20 – 95 DMG</span></div>
+            <div class="minput">6 buttons × standing / crouching / jumping</div>
+            <div class="mnote">The Chun-Li trade: punches are short and weak (standing LP is 20 damage at 44px), kicks are long and fast — standing MK reaches 96px, standing HK 116px, and her crouching kicks are the longest lows in the game. She walks faster than Hiro (3.2 vs 2.7), jumps higher and floatier, and has <b style="color:var(--ink)">950 health</b>. Same cancels (including Light ×3), parry, throw, dash, and guard heights as Hiro.</div>
+          </div>
+        </section>
       </div>
 
       <section class="card framecard">
         <h2>Frame Data <span>— every move, exact frames (60 fps)</span></h2>
         <p class="fnote">Range = hitbox reach in pixels from just in front of the fighter (longer = hits from farther away). Mediums now out-reach lights, and heavies are true long pokes. Startup = frames before the move can hit · Active = frames it can hit · Recovery = frames after the active window before you can act again. On Hit / On Block assume the move connects on its first active frame. This table is generated from the same data the game engine fights with, so the numbers are the real ones.</p>
         <div id="frameData"></div>
-        <p class="fnote">* Memo Wave: the “active” phase is the projectile itself, which stays live until it hits, trades, or leaves the screen — its advantage depends on the distance it travels, so it's listed as varies. Air normals stay active until you land; their recovery is landing recovery, and advantage depends on how late in the jump they connect. Deadline Uppercut recovery includes the fall and landing.</p>
+        <p class="fnote">Both characters are listed: Hiro Tanaka first, then Mei Chen. * Memo Wave / Sticky-Note Wave: the “active” phase is the projectile itself, which stays live until it hits, trades, or leaves the screen — its advantage depends on the distance it travels, so it's listed as varies. Air normals stay active until you land; their recovery is landing recovery, and advantage depends on how late in the jump they connect. Deadline Uppercut recovery includes the fall and landing.</p>
         <p class="fnote">Cancels into: on hit or block (never on whiff), a connected Light can cancel into itself (same button spammed, up to 3 lights total in the string), a Medium or Heavy normal; a Medium into a Heavy; and a Heavy into any special — Light ×3 → Medium → Heavy → Special, Medium and Heavy once per string. Damage in a string scales 100% / 90% / 80% / 70% per hit, 50% floor; the Damage column lists unscaled values. Cancel inputs are buffered: a motion and button performed during the normal itself (before it connects) are stored and fire the moment it makes contact, the next chain button can likewise be pressed a little early, and the cancel window extends 8 frames past the end of recovery — a button landing in that grace still cancels with its string scaling intact. Startup / Active / Recovery / On Hit / On Block are unchanged by this. Heavy normals (standing, crouching, and jumping HP and HK) add +2 frames of hitstop on contact, on a clean hit and on block, on top of the stored Hitstop value. The Hitstop column is generated from the same rule the engine uses: other moves show the stored value (applied on hit; a non-heavy block instead freezes for 3 frames), and heavies show "base + 2", which is the freeze applied for both hit and block. The +2 is not baked into the stored numbers — those stay the single source of truth, and contactHitstop adds the bonus — so the advantage columns do not change. The extra freeze widens the practical input window.</p>
-        <p class="fnote"><b style="color:var(--ink)">Shredder Kick:</b> projectile-immune during its active frames — it spins through Memo Waves unharmed (not immune during startup or recovery, and strikes/throws still hit it). If any hit is <b style="color:var(--ink)">blocked</b>, the attacker takes extra recovery after the move: <b style="color:var(--ink)">−22 on block (Light), −25 (Medium), −28 (Heavy)</b> — punishable by a heavy normal or a reversal Deadline Uppercut. On hit it keeps its normal recovery, and whiff recovery is unchanged. The spinning leg travels at head height, so <b style="color:var(--ink)">a crouching opponent ducks under every hit</b> — crouch, let it pass, and punish the recovery.</p>
+        <p class="fnote"><b style="color:var(--ink)">Shredder Kick (Hiro):</b> projectile-immune during its active frames — it spins through Memo Waves unharmed (not immune during startup or recovery, and strikes/throws still hit it). If any hit is <b style="color:var(--ink)">blocked</b>, the attacker takes extra recovery after the move: <b style="color:var(--ink)">−22 on block (Light), −25 (Medium), −28 (Heavy)</b> — punishable by a heavy normal or a reversal Deadline Uppercut. On hit it keeps its normal recovery, and whiff recovery is unchanged. The spinning leg travels at head height, so <b style="color:var(--ink)">a crouching opponent ducks under every hit</b> — crouch, let it pass, and punish the recovery. <b style="color:var(--ink)">Lightning Legs (Mei)</b> is the opposite shape: mid-height (crouching does not duck it), not projectile-immune, 12 damage and 3 chip per hit, −14 / −16 / −18 on block.</p>
+        <p class="fnote"><b style="color:var(--ink)">CPU difficulty</b> (match mode, set on the character select screen with ↑ / ↓ or by tapping a pill): <b style="color:var(--ink)">Beginner</b> reacts slowly, blocks and techs rarely, and mostly pokes — beatable by mashing lights. <b style="color:var(--ink)">Intermediate</b> is the original CPU. <b style="color:var(--ink)">Hard</b> reacts faster, blocks lows and overheads correctly more often, anti-airs and throw-techs reliably, runs longer cancel strings, and punishes unsafe moves like a blocked Shredder Kick. It is honest reaction-time scaling — no input reading. The training dummy stays passive at every difficulty.</p>
         <p class="fnote"><b style="color:var(--ink)">Guard heights — the Guard column</b> describes <b style="color:var(--ink)">holding away</b>, the height-based guard. <b style="color:var(--ink)">Low</b> (crouching kicks only: cLK, cMK, cHK) must be crouch-blocked — hold away + Down; a standing block is hit clean. <b style="color:var(--ink)">Overhead</b> (jumping attacks: jLP–jHK) must be stand-blocked — hold away with no Down; a crouch-block is hit clean. <b style="color:var(--ink)">Mid</b> (everything else) is stopped by either away-stance. <b style="color:var(--ink)">Hold P</b> is a separate all-height guard: lows, mids, and overheads, standing or crouching, chip on specials still applies. A Perfect Parry also ignores height. There is no air block and no air parry. A wrong-height away-guard shows a LOW! or OVERHEAD! popup.</p>
         <p class="fnote"><b style="color:var(--ink)">Rounds:</b> best of 3, first to <b style="color:var(--ink)">2 round wins</b>. A round is won by KO, or by having more HP when the 99-second timer expires. <b style="color:var(--ink)">Equal HP at time-up is a draw. A double KO on the same frame is a draw.</b> Neither fighter is awarded the round, and no one strikes a win pose. Drawn rounds still count toward the 3 scheduled rounds. If someone reaches 2 wins early, the match ends. After 3 rounds, whoever has more round wins takes the match (a 1–0 from draws in the other rounds is a win). If the round wins are tied — 1–1 or 0–0 — one <b style="color:var(--ink)">sudden-death</b> round is played. Winning that round wins the match. If sudden death is also a draw, the match ends as <b style="color:var(--ink)">DRAW GAME</b>.</p>
         <p class="fnote"><b style="color:var(--ink)">Chip damage</b> on blocked specials cannot KO. The defender's HP floors at <b style="color:var(--ink)">1</b>; only a clean hit or a completed throw can take the last point. A perfect parry deals no chip.</p>
-        <p class="fnote"><b style="color:var(--ink)">Training Mode:</b> the Training Mode button (next to Start Match) makes the CPU a passive dummy — he stands idle, never blocks or attacks, and has infinite health, so strings, cancels, and throws can be practiced freely. No timer, no rounds. Exit Training returns to the title screen. Training also shows the real <b style="color:var(--ink)">hitboxes and hurtboxes</b> (green = hurtbox, red = hitbox — filled red can hit right now, purple = throw range) and a <b style="color:var(--ink)">live frame-data panel</b> for your current move: startup / active / recovery, damage, guard height, on-hit and on-block advantage, and a phase bar tracking the move frame by frame.</p>
+        <p class="fnote"><b style="color:var(--ink)">Training Mode:</b> the Training Mode button (next to Start Match) makes the other character a passive dummy — it stands idle, never blocks or attacks, and has infinite health, so strings, cancels, and throws can be practiced freely. No timer, no rounds. Exit Training returns to the title screen. Training also shows the real <b style="color:var(--ink)">hitboxes and hurtboxes</b> (green = hurtbox, red = hitbox — filled red can hit right now, purple = throw range) and a <b style="color:var(--ink)">live frame-data panel</b> for your current move: startup / active / recovery, damage, guard height, on-hit and on-block advantage, and a phase bar tracking the move frame by frame.</p>
         <p class="fnote"><b style="color:var(--ink)">Defense — Parry (P):</b> perfect-parry window <b style="color:var(--ink)">3 frames</b> from the P press · tap whiff recovery <b style="color:var(--ink)">11 frames</b> total (can't block or act) · perfect parry inflicts <b style="color:var(--ink)">30 frames</b> of parry-stun on the attacker and deals 0 damage/chip to the defender · holding P past the window is a block that covers <b style="color:var(--ink)">every guard height</b> — lows, mids, and overheads (chip on specials as usual). A Perfect Parry stops anything at any height too; only throws beat P.</p>
         <p class="fnote"><b style="color:var(--ink)">Throw — LP + LK:</b> startup <b style="color:var(--ink)">5 frames</b> · grab range <b style="color:var(--ink)">60px</b> (point-blank) · damage <b style="color:var(--ink)">120</b>, unscaled, no chip · whiff recovery <b style="color:var(--ink)">25 frames</b> · <b style="color:var(--ink)">unblockable and unparryable</b> — beats holding away, holding P, a parry stance, and parry-fail recovery; does not connect on airborne, hitstun, or blockstun opponents. Forward throw is a hard knockdown in front; hold Back for a back throw that swaps sides. <b style="color:var(--ink)">Tech: press LP+LK within 10 frames of being grabbed — no damage, both pushed back</b> to mid-range at neutral, no knockdown; if the window passes, the throw completes normally. <b style="color:var(--ink)">Dash:</b> double-tap within 14 frames · 13 frames of movement at ~3× walk speed · no actions during the dash, actionable immediately after.</p>
       </section>
 
       <footer class="note">
-        <b>Prototype scope:</b> one stage (the rooftop office at dusk), one character in a mirror match — you in the navy suit, the CPU in burgundy. Real motion inputs with an input buffer, hitstop, block sparks, corner push, and a fighting-game camera: the stage is wider than the screen, the view follows the fighters left and right, every round opens zoomed in tight on the footsie range, and the camera pulls back as they separate and pushes in as they close. Plus a CPU that blocks, throws memos, jump-ins, and anti-airs. <b>Sprite trial:</b> P1's stance, forward walk, jab (standing LP), and roundhouse (standing HK) now play as Blender-rendered sprite sheets; every other animation — and the CPU throughout — is still the live-drawn fighter, so the two looks can be compared side by side. Online play, more characters, and more stages come later.
+        <b>Prototype scope:</b> one stage (the rooftop office at dusk), two characters — Hiro Tanaka, the balanced salaryman shoto, and Mei Chen, the fast kick specialist from QA/Compliance. Pick one on the character select screen; the CPU plays the other, at Beginner, Intermediate, or Hard difficulty. Real motion inputs with an input buffer, hitstop, block sparks, corner push, and a fighting-game camera: the stage is wider than the screen, the view follows the fighters left and right, every round opens zoomed in tight on the footsie range, and the camera pulls back as they separate and pushes in as they close. Plus a CPU that blocks, throws projectiles, jump-ins, and anti-airs with either character. <b>Sprite trial:</b> when P1 picks Hiro, his stance, forward walk, jab (standing LP), and roundhouse (standing HK) play as Blender-rendered sprite sheets; every other animation — Mei throughout, and the CPU throughout — is the live-drawn fighter, so the two looks can be compared side by side. Online play and more stages come later.
       </footer>
     </div>
 
@@ -374,7 +399,17 @@ const touch = new Set();      // touch ids held: l r d u lp mp hp lk mk hk
 window.addEventListener('keydown', e=>{
   if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code)) e.preventDefault();
   audio();
-  if(e.code === 'Enter'){ userStart(); }
+  if (gameState === 'select'){
+    if (e.repeat) return;
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') selectIdx = Math.max(0, selectIdx - 1);
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') selectIdx = Math.min(CHAR_ORDER.length - 1, selectIdx + 1);
+    else if ((e.code === 'ArrowUp' || e.code === 'KeyW') && pendingMode === 'match') diffIdx = Math.max(0, diffIdx - 1);
+    else if ((e.code === 'ArrowDown' || e.code === 'KeyS') && pendingMode === 'match') diffIdx = Math.min(DIFFICULTIES.length - 1, diffIdx + 1);
+    else if (e.code === 'Enter') confirmSelect();
+    else if (e.code === 'Escape') cancelSelect();
+    return; // select keys never leak into the fight input
+  }
+  if(e.code === 'Enter' && !e.repeat){ userStart(); }
   keys.add(e.code);
 });
 window.addEventListener('keyup', e=> keys.delete(e.code));
@@ -390,7 +425,21 @@ document.querySelectorAll('.tbtn').forEach(btn=>{
   btn.addEventListener('pointerleave', off);
   btn.addEventListener('contextmenu', e=> e.preventDefault());
 });
-canvas.addEventListener('pointerdown', ()=>{ audio(); userStart(); });
+canvas.addEventListener('pointerdown', e=>{
+  audio();
+  if (gameState === 'select'){
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.clientX - r.left) * (W / r.width), cy = (e.clientY - r.top) * (H / r.height);
+    const i = SELECT_CARDS.findIndex(c => cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h);
+    if (i >= 0){ selectIdx = i; confirmSelect(); return; }
+    if (pendingMode === 'match'){
+      const d = DIFF_PILLS.findIndex(c => cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h);
+      if (d >= 0) diffIdx = d;
+    }
+    return;
+  }
+  userStart();
+});
 
 function rawLogical(){
   return {
@@ -429,7 +478,22 @@ function kickStr(inp){ return inp.hkP ? 'H' : inp.mkP ? 'M' : inp.lkP ? 'L' : nu
 
 /* ---------------- game state ---------------- */
 let frame = 0;
-let gameState = 'title';   // title | intro | fight | roundEnd | matchEnd | training
+let gameState = 'title';   // title | select | intro | fight | roundEnd | matchEnd | training
+let pendingMode = 'match'; // what character select leads into: 'match' | 'training'
+let selectIdx = 0;         // highlighted card on the select screen (0 = Hiro, 1 = Mei)
+let p1CharId = 'hiro';     // P1's pick; the CPU / training dummy is always the other character
+const SELECT_CARDS = [ { x:105, y:132, w:350, h:292 }, { x:505, y:132, w:350, h:292 } ];
+const DIFF_PILLS = [ { x:225, y:438, w:160, h:36 }, { x:400, y:438, w:160, h:36 }, { x:575, y:438, w:160, h:36 } ];
+/* CPU difficulty: honest reaction-time / decision-rate scaling of the
+   same AI — no input reading, no frame-perfect cheats. Intermediate
+   is the original CPU tuning. Training dummy ignores difficulty. */
+const DIFFICULTIES = [
+  { id:'beginner',     label:'Beginner',     thinkMin:20, thinkVar:16, blockRate:0.05, lowCorrect:0.45, ohCorrect:0.40, parryRate:0.05, techRate:0.05, antiAir:0.18, chainRate:0.15, mistake:0.35, punish:false },
+  { id:'intermediate', label:'Intermediate', thinkMin:11, thinkVar:13, blockRate:0.50, lowCorrect:0.80, ohCorrect:0.85, parryRate:0.30, techRate:0.30, antiAir:0.55, chainRate:0.60, mistake:0.00, punish:false },
+  { id:'hard',         label:'Hard',         thinkMin:6,  thinkVar:8,  blockRate:0.85, lowCorrect:0.93, ohCorrect:0.93, parryRate:0.50, techRate:0.60, antiAir:0.85, chainRate:0.90, mistake:0.00, punish:true }
+];
+let diffIdx = 1; // Intermediate by default; last choice is kept for the session
+const diff = () => DIFFICULTIES[diffIdx];
 let trainingMode = false;  // training: CPU is a passive dummy with infinite health
 let stateT = 0;            // frames in current game state
 let round = 1;
@@ -451,7 +515,7 @@ function makeFighter(x, suit, pants, tie, isCPU, tag){
   return {
     x, y: FLOOR, vx: 0, vy: 0,
     facing: x < WORLD_W/2 ? 1 : -1,
-    hp: 1000, dispHp: 1000, wins: 0,
+    hp: 1000, dispHp: 1000, wins: 0, charId: 'hiro',
     state: 'idle', t: 0, dur: 0, atk: null, atkT: 0, specDef: null, airAtkUsed: false,
     suit, pants, tie, isCPU, tag,
     inp: blankInp(),
@@ -554,6 +618,95 @@ const SPECIALS = {
   shM: { label:'Shredder Kick · Medium', input:'↓ ↙ ← + MK', startup:12, active:24, recovery:20, blockedExtra:13, dmg:30, dmgLabel:'30 × 3', hs:12, bs:8,  push:4, chip:4, hitstop:4, hitsAt:[12,22,32], speed:4.1, total:56, cancel:'—' },
   shH: { label:'Shredder Kick · Heavy',  input:'↓ ↙ ← + HK', startup:12, active:34, recovery:22, blockedExtra:14, dmg:28, dmgLabel:'28 × 4', hs:12, bs:8,  push:4, chip:4, hitstop:4, hitsAt:[12,22,32,42], speed:4.8, total:68, cancel:'—' }
 };
+
+/* ---------------- Mei Chen — the kick specialist ----------------
+   Chun-Li type: faster feet, longer/faster kicks, shorter/weaker
+   punches, 950 HP, floatier jump. Same inputs as Hiro; her QCB+K is
+   Lightning Legs (rapid stationary multi-hit) instead of a travelling
+   spin, her QCF+P is a slower sticky-note projectile, and her DP is a
+   rising kick. Hiro's ATK / SPECIALS above are untouched. */
+const MEI_ATK = {
+  /* standing — punches short and light, kicks long and quick */
+  sLP: { label:'Standing LP', startup:3,  active:2, recovery:6,  dmg:20, hs:11, bs:7,  push:2,  range:44,  h:74, hitstop:3,  cancel:'Light ×3, Medium, Heavy' },
+  sMP: { label:'Standing MP', startup:5,  active:3, recovery:11, dmg:45, hs:16, bs:9,  push:4,  range:62,  h:78, hitstop:5,  cancel:'Heavy' },
+  sHP: { label:'Standing HP', startup:9,  active:4, recovery:18, dmg:70, hs:21, bs:12, push:9,  range:76,  h:80, hitstop:10, cancel:'Special' },
+  sLK: { label:'Standing LK', startup:4,  active:3, recovery:8,  dmg:35, hs:13, bs:8,  push:3,  range:68,  h:52, hitstop:4,  cancel:'Light ×3, Medium, Heavy' },
+  sMK: { label:'Standing MK', startup:7,  active:4, recovery:13, dmg:65, hs:18, bs:11, push:6,  range:96,  h:58, hitstop:6,  cancel:'Heavy' },
+  sHK: { label:'Standing HK', startup:11, active:5, recovery:20, dmg:95, hs:23, bs:13, push:11, range:116, h:64, hitstop:11, cancel:'Special' },
+  /* crouching */
+  cLP: { label:'Crouching LP', startup:3,  active:2, recovery:7,  dmg:20, hs:11, bs:7,  push:2,  range:42,  h:36, hitstop:3,  cancel:'Light ×3, Medium, Heavy' },
+  cMP: { label:'Crouching MP', startup:5,  active:3, recovery:12, dmg:45, hs:16, bs:9,  push:4,  range:60,  h:40, hitstop:5,  cancel:'Heavy' },
+  cHP: { label:'Crouching HP', startup:8,  active:4, recovery:17, dmg:65, hs:20, bs:11, push:8,  range:72,  h:46, hitstop:9,  cancel:'Special' },
+  cLK: { label:'Crouching LK', startup:4,  active:3, recovery:9,  dmg:35, hs:13, bs:8,  push:3,  range:66,  h:22, hitstop:4,  low:true, cancel:'Light ×3, Medium, Heavy' },
+  cMK: { label:'Crouching MK', startup:6,  active:4, recovery:13, dmg:55, hs:16, bs:10, push:5,  range:94,  h:24, hitstop:5,  low:true, cancel:'Heavy' },
+  cHK: { label:'Crouching HK (sweep)', startup:9, active:5, recovery:22, dmg:80, hs:26, bs:12, push:9, range:112, h:22, hitstop:10, low:true, sweep:true, cancel:'Special' },
+  /* jumping — overheads, kick-heavy like the rest of her kit */
+  jLP: { label:'Jumping LP', startup:3, active:999, recovery:4,  dmg:40, hs:14, bs:8,  push:4,  range:44,  h:68, hitstop:4,  air:true, overhead:true, cancel:'—' },
+  jMP: { label:'Jumping MP', startup:5, active:999, recovery:6,  dmg:55, hs:17, bs:10, push:5,  range:60,  h:70, hitstop:5,  air:true, overhead:true, cancel:'—' },
+  jHP: { label:'Jumping HP', startup:8, active:999, recovery:9,  dmg:75, hs:22, bs:12, push:8,  range:62,  h:74, hitstop:9,  air:true, overhead:true, cancel:'—' },
+  jLK: { label:'Jumping LK', startup:4, active:999, recovery:4,  dmg:50, hs:14, bs:8,  push:4,  range:70,  h:38, hitstop:4,  air:true, overhead:true, cancel:'—' },
+  jMK: { label:'Jumping MK', startup:6, active:999, recovery:6,  dmg:70, hs:18, bs:10, push:6,  range:98,  h:42, hitstop:6,  air:true, overhead:true, cancel:'—' },
+  jHK: { label:'Jumping HK', startup:9, active:999, recovery:10, dmg:95, hs:23, bs:13, push:9,  range:108, h:46, hitstop:10, air:true, overhead:true, cancel:'—' }
+};
+const MEI_SPECIALS = {
+  fbL: { label:'Sticky-Note Wave · Light',  input:'↓ ↘ → + LP', startup:15, active:null, recovery:29, dmg:50, hs:16, bs:11, push:5, chip:5, hitstop:6, projSpeed:3.0, projKind:'sticky', cancel:'—' },
+  fbM: { label:'Sticky-Note Wave · Medium', input:'↓ ↘ → + MP', startup:15, active:null, recovery:30, dmg:55, hs:16, bs:11, push:5, chip:5, hitstop:6, projSpeed:4.0, projKind:'sticky', cancel:'—' },
+  fbH: { label:'Sticky-Note Wave · Heavy',  input:'↓ ↘ → + HP', startup:16, active:null, recovery:33, dmg:65, hs:17, bs:12, push:6, chip:7, hitstop:6, projSpeed:5.4, projKind:'sticky', cancel:'—' },
+  dpL: { label:'Escalation Kick · Light',  input:'→ ↓ ↘ + LP', startup:4, active:12, recovery:28, dmg:80,  hs:26, bs:12, push:8,  chip:7,  hitstop:8,  invuln:7,  rise:-11.0, landRec:12, boxRange:62, cancel:'—' },
+  dpM: { label:'Escalation Kick · Medium', input:'→ ↓ ↘ + MP', startup:4, active:14, recovery:34, dmg:95,  hs:28, bs:13, push:9,  chip:9,  hitstop:9,  invuln:10, rise:-12.4, landRec:15, boxRange:62, cancel:'—' },
+  dpH: { label:'Escalation Kick · Heavy',  input:'→ ↓ ↘ + HP', startup:5, active:16, recovery:42, dmg:115, hs:30, bs:14, push:10, chip:11, hitstop:10, invuln:14, rise:-13.8, landRec:19, boxRange:62, cancel:'—' },
+  /* Lightning Legs: rapid stationary barrage, slight advance so it
+     stays glued. 12 dmg a hit, chip 3 a hit, very unsafe on block
+     (-14 / -16 / -18). The box sits at mid height (spans 34-94px up)
+     so it catches crouchers too — unlike Hiro's head-height spin,
+     and it is NOT projectile-immune. */
+  shL: { label:'Lightning Legs · Light',  input:'↓ ↙ ← + LK', startup:10, active:24, recovery:20, blockedExtra:3, dmg:12, dmgLabel:'12 × 5', hs:11, bs:9, push:2, chip:3, hitstop:3, hitsAt:[10,15,20,25,30], speed:0.6, total:54, boxRange:74, boxH:64, boxHalf:30, cancel:'—' },
+  shM: { label:'Lightning Legs · Medium', input:'↓ ↙ ← + MK', startup:10, active:34, recovery:22, blockedExtra:3, dmg:12, dmgLabel:'12 × 7', hs:11, bs:9, push:2, chip:3, hitstop:3, hitsAt:[10,15,20,25,30,35,40], speed:0.6, total:66, boxRange:74, boxH:64, boxHalf:30, cancel:'—' },
+  shH: { label:'Lightning Legs · Heavy',  input:'↓ ↙ ← + HK', startup:10, active:44, recovery:24, blockedExtra:3, dmg:12, dmgLabel:'12 × 9', hs:11, bs:9, push:2, chip:3, hitstop:3, hitsAt:[10,15,20,25,30,35,40,45,50], speed:0.6, total:78, boxRange:74, boxH:64, boxHalf:30, cancel:'—' }
+};
+/* Per-character structure: stats, palette, and the move tables the
+   engine and the on-page frame-data table both read. Hiro's numbers
+   are exactly the ATK / SPECIALS above. */
+const CHARACTERS = {
+  hiro: {
+    id:'hiro', name:'Hiro Tanaka', title:'The Shoto', role:'Salaryman · balanced',
+    maxHp:1000, walkF:2.7, walkB:2.3, jumpVy:-13.4, gravMul:1, dashF:7.6, dashB:7.0,
+    atk: ATK, specials: SPECIALS,
+    fbName:'Memo Wave', dpName:'Deadline Uppercut', shName:'Shredder Kick',
+    palette: { p1:{ suit:'#24457e', pants:'#182c52', tie:'#d8a022' },
+               cpu:{ suit:'#7c2434', pants:'#4a1620', tie:'#2fae97' } },
+    stats: { Power:4, Speed:3, Range:3, Health:4 },
+    blurb:'Balanced shoto. Memo Wave, invulnerable Deadline Uppercut, travelling Shredder Kick.'
+  },
+  mei: {
+    id:'mei', name:'Mei Chen', title:'The Auditor', role:'QA / Compliance · kick specialist',
+    maxHp:950, walkF:3.2, walkB:2.7, jumpVy:-14.2, gravMul:0.88, dashF:8.2, dashB:7.6,
+    atk: MEI_ATK, specials: MEI_SPECIALS,
+    fbName:'Sticky-Note Wave', dpName:'Escalation Kick', shName:'Lightning Legs',
+    palette: { p1:{ suit:'#1f6f8b', pants:'#173a4d', tie:'#e8b13c' },
+               cpu:{ suit:'#7a2d6b', pants:'#3d1a38', tie:'#39c2a5' } },
+    stats: { Power:3, Speed:5, Range:5, Health:3 },
+    blurb:'Fast feet, long kicks, weak punches. Slow sticky-note wave, rising Escalation Kick, Lightning Legs barrage.'
+  }
+};
+const CHAR_ORDER = ['hiro', 'mei'];
+const charOf = f => CHARACTERS[f.charId] || CHARACTERS.hiro;
+const atkOf = f => charOf(f).atk;
+const specOf = f => charOf(f).specials;
+function applyCharToFighter(f, id, side){
+  f.charId = id;
+  const c = CHARACTERS[id], pal = c.palette[side] || c.palette.p1;
+  f.suit = pal.suit; f.pants = pal.pants; f.tie = pal.tie;
+}
+/* P1 picks; the CPU (or training dummy) is always the other character. */
+function applyCharacters(pickId){
+  p1CharId = pickId;
+  applyCharToFighter(P1, pickId, 'p1');
+  applyCharToFighter(CPU, pickId === 'hiro' ? 'mei' : 'hiro', 'cpu');
+}
+
+
+applyCharacters('hiro'); // title-screen pairing until P1 picks
 const ACTIONABLE = s => s==='idle' || s==='walkf' || s==='walkb' || s==='crouch';
 
 /* ---------------- cancel system (on contact: hit OR block, never whiff) ----------------
@@ -761,18 +914,25 @@ function advStr(def, blocked){
 (function renderFrameData(){
   const host = document.getElementById('frameData');
   if (!host) return;
-  const groups = [
-    ['Standing normals', ['sLP','sMP','sHP','sLK','sMK','sHK']],
-    ['Crouching normals', ['cLP','cMP','cHP','cLK','cMK','cHK']],
-    ['Jumping normals', ['jLP','jMP','jHP','jLK','jMK','jHK']],
-    ['Memo Wave — ↓ ↘ → + Punch', ['fbL','fbM','fbH']],
-    ['Deadline Uppercut — → ↓ ↘ + Punch', ['dpL','dpM','dpH']],
-    ['Shredder Kick — ↓ ↙ ← + Kick', ['shL','shM','shH']],
-    ['Throw — LP + LK (J + U)', ['throw']]
-  ];
-  const all = Object.assign({}, ATK, SPECIALS, { throw: THROW });
+  const groups = [];
+  for (const cid of CHAR_ORDER){
+    const c = CHARACTERS[cid], who = c.name + ' — ';
+    groups.push(
+      [who + 'Standing normals', ['sLP','sMP','sHP','sLK','sMK','sHK'], cid],
+      [who + 'Crouching normals', ['cLP','cMP','cHP','cLK','cMK','cHK'], cid],
+      [who + 'Jumping normals', ['jLP','jMP','jHP','jLK','jMK','jHK'], cid],
+      [who + c.fbName + ' — ↓ ↘ → + Punch', ['fbL','fbM','fbH'], cid],
+      [who + c.dpName + ' — → ↓ ↘ + Punch', ['dpL','dpM','dpH'], cid],
+      [who + c.shName + ' — ↓ ↙ ← + Kick', ['shL','shM','shH'], cid]
+    );
+  }
+  groups.push(['Throw — LP + LK (J + U), both characters', ['throw'], 'hiro']);
+  const tables = {};
+  for (const cid of CHAR_ORDER)
+    tables[cid] = Object.assign({}, CHARACTERS[cid].atk, CHARACTERS[cid].specials, { throw: THROW });
   let html = '<table class="fdata"><thead><tr><th>Move</th><th>Startup</th><th>Active</th><th>Recovery</th><th>Range</th><th>Damage</th><th>Guard</th><th>Hitstop</th><th>On Hit</th><th>On Block</th><th>Cancels into</th></tr></thead><tbody>';
-  for (const [gname, keysList] of groups){
+  for (const [gname, keysList, cid] of groups){
+    const all = tables[cid];
     html += '<tr class="grp"><td colspan="11">' + gname + '</td></tr>';
     for (const k of keysList){
       const d = all[k];
@@ -784,7 +944,7 @@ function advStr(def, blocked){
       if (k[0] === 'd' && k[1] === 'p') onHit = 'Launch';
       if (k === 'throw'){ onHit = 'Knockdown'; onBlock = 'Unblockable'; }
       const cls = v => v === 'Varies' || v === 'Knockdown' || v === 'Launch' ? '' : (v.startsWith('+') ? ' class="pos"' : (v.startsWith('-') ? ' class="neg"' : ''));
-      const rangeDisp = (d.range != null) ? d.range + 'px' : (k[0] === 'f' ? 'Proj.' : (k[0] === 'd' ? '56px' : '58px'));
+      const rangeDisp = (d.range != null) ? d.range + 'px' : (k[0] === 'f' ? 'Proj.' : ((d.boxRange || (k[0] === 'd' ? 56 : 58)) + 'px'));
       const guardDisp = k === 'throw' ? 'Unblockable' : (d.low ? 'Low' : (d.overhead ? 'Overhead' : 'Mid'));
       // Hitstop column is what the engine applies. Heavies show the stored
       // base plus the contact bonus (same number on hit and on block).
@@ -846,7 +1006,7 @@ const hasQCB = f => matchMotion(f, ['d','db','b']);
 
 /* ---------------- actions ---------------- */
 function startAttack(f, key){
-  const def = ATK[key];
+  const def = atkOf(f)[key];
   const str = key[1]; // L / M / H
   f.chainUsed[str] = true;
   f.chainLast = str;
@@ -860,14 +1020,14 @@ function startAttack(f, key){
   sfx.whiff();
 }
 function startAirAttack(f, key){
-  const def = ATK[key];
+  const def = atkOf(f)[key];
   f.atk = Object.assign({}, def, { key, id: ++atkSeq, hitDone: false });
   f.atkT = 0;
   f.airAtkUsed = true;
   sfx.whiff();
 }
 function startFireball(f, str){
-  const def = SPECIALS['fb' + str];
+  const def = specOf(f)['fb' + str];
   f.cancelGrace = null; clearCancelBuffers(f);
   f.state = 'special'; f.kind = 'fb'; f.t = 0; f.vx = 0; f.fbSpawned = false;
   f.specDef = def;
@@ -875,33 +1035,34 @@ function startFireball(f, str){
   f.fbCd = frame + def.startup + def.recovery + 12;
 }
 function startDP(f, str){
-  const def = SPECIALS['dp' + str];
+  const def = specOf(f)['dp' + str];
   f.cancelGrace = null; clearCancelBuffers(f);
   f.state = 'special'; f.kind = 'dp'; f.t = 0;
   f.specDef = def;
   f.specFactor = scaleForIndex(f.stringHits);
-  f.atk = { id: ++atkSeq, hitDone: false, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: 56, h: 96, hitstop: def.hitstop };
+  f.atk = { id: ++atkSeq, hitDone: false, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: def.boxRange || 56, h: 96, hitstop: def.hitstop };
   f.invulnUntil = frame + def.invuln;
   f.dpCd = frame + 70;
   sfx.whiff();
 }
 function startShredder(f, str){
-  const def = SPECIALS['sh' + str];
+  const def = specOf(f)['sh' + str];
   f.cancelGrace = null; clearCancelBuffers(f);
   f.state = 'special'; f.kind = 'shred'; f.t = 0;
   f.specDef = def;
   f.shredBlocked = false;
   f.specFactor = scaleForIndex(f.stringHits);
-  // h: 110 puts the spinning leg at head height (box spans 98-122px up):
-  // it connects on a standing opponent (hurtbox top 128) but passes clean
-  // over a crouching one (hurtbox top 96) — crouching ducks under it.
-  f.atk = { id: ++atkSeq, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: 58, h: 110, hitstop: def.hitstop, hitsAt: def.hitsAt.slice(), hitMarks: {} };
+  // Hiro: h 110 puts the spinning leg at head height (box spans
+  // 98-122px up) — connects standing, passes over a crouch.
+  // Mei's Lightning Legs box (boxH 64, boxHalf 30) sits at mid height
+  // and catches crouchers.
+  f.atk = { id: ++atkSeq, dmg: Math.round(def.dmg * f.specFactor), hs: def.hs, bs: def.bs, push: def.push, range: def.boxRange || 58, h: def.boxH || 110, boxHalf: def.boxHalf || 12, hitstop: def.hitstop, hitsAt: def.hitsAt.slice(), hitMarks: {} };
   sfx.whiff();
 }
 /* Shredder Kick is projectile-immune only while spinning in its active
    phase (startup <= t < startup+active) — not in startup or recovery. */
 function shredProjImmune(f){
-  return f.state === 'special' && f.kind === 'shred' && !!f.specDef &&
+  return f.charId === 'hiro' && f.state === 'special' && f.kind === 'shred' && !!f.specDef &&
     f.t >= f.specDef.startup && f.t < f.specDef.startup + f.specDef.active;
 }
 function startThrow(f, back){
@@ -914,7 +1075,8 @@ function startThrow(f, back){
 function startDash(f, fwd){
   f.cancelGrace = null; clearCancelBuffers(f);
   f.state = fwd ? 'dashf' : 'dashb'; f.t = 0;
-  f.vx = f.facing * (fwd ? 7.6 : -7.0);
+  const c = charOf(f);
+  f.vx = f.facing * (fwd ? c.dashF : -c.dashB);
   sfx.whiff();
 }
 /* A throw connects only on a grounded defender who is neutral, blocking
@@ -938,7 +1100,7 @@ function tryThrowConnect(f){
   foe.state = 'grabbed'; foe.t = 0; foe.vx = 0; foe.vy = 0;
   foe.grabFr = frame;
   // the CPU techs occasionally so the player sees it happen (never in training — the dummy does nothing)
-  if (foe.isCPU && !trainingMode){ foe.ai.techWill = Math.random() < 0.3; foe.ai.techAt = frame + 2 + Math.floor(Math.random() * 6); }
+  if (foe.isCPU && !trainingMode){ foe.ai.techWill = Math.random() < diff().techRate; foe.ai.techAt = frame + 2 + Math.floor(Math.random() * 6); }
   else if (foe.isCPU){ foe.ai.techWill = false; }
   hitstop = Math.max(hitstop, 2);
   burst(foe.x, foe.y - 80, '#ffd34d', 6, 2.8);
@@ -949,7 +1111,7 @@ function tryThrowConnect(f){
 function completeThrow(att, def){
   const dir = att.throwBack ? -att.facing : att.facing;
   def.hp -= THROW.dmg;
-  if (trainingMode && def === CPU) def.hp = 1000; // training dummy: infinite health, never KO'd by a throw
+  if (trainingMode && def === CPU) def.hp = charOf(def).maxHp; // training dummy: infinite health, never KO'd by a throw
   hitstop = Math.max(hitstop, 4);
   shake = Math.max(shake, 3);
   burst(def.x, def.y - 80, '#ffd34d', 10, 3.6);
@@ -990,7 +1152,7 @@ function spawnProjectile(f){
   projectiles.push({
     x: f.x + f.facing * 44, y: f.y - 88,
     vx: f.facing * def.projSpeed, owner: f, id: ++atkSeq,
-    dmg: Math.round(def.dmg * (f.specFactor || 1)), hs: def.hs, bs: def.bs, push: def.push, chip: def.chip, hitstop: def.hitstop, t: 0
+    dmg: Math.round(def.dmg * (f.specFactor || 1)), hs: def.hs, bs: def.bs, push: def.push, chip: def.chip, hitstop: def.hitstop, t: 0, kind: def.projKind || 'memo'
   });
   sfx.fire();
 }
@@ -1085,7 +1247,7 @@ function resolveHit(att, def, opt){
   const isDummy = trainingMode && def === CPU; // training dummy has infinite health
   if (isBlocking(def, opt)){
     def.hp = Math.max(1, def.hp - (opt.chip || 0));
-    if (isDummy) def.hp = 1000;
+    if (isDummy) def.hp = charOf(def).maxHp;
     def.state = 'blockstun'; def.t = 0; def.dur = opt.bs;
     def.vx = dir * Math.max(2, opt.push * 0.7);
     // Block hitstop is a short 3 frames for everything except heavy normals,
@@ -1098,7 +1260,7 @@ function resolveHit(att, def, opt){
     return 'block';
   }
   def.hp -= opt.dmg;
-  if (isDummy) def.hp = 1000; // hits still register (hitstun, combo counter) but HP never drops
+  if (isDummy) def.hp = charOf(def).maxHp; // hits still register (hitstun, combo counter) but HP never drops
   // guard-height teach popup: the defender WAS guarding, just at the
   // wrong height — a low under a standing guard, an overhead over a crouch
   const wrongGuard = wrongHeightGuard(def, opt);
@@ -1147,9 +1309,11 @@ function attackBox(f){
   if (f.state === 'special' && f.kind === 'shred' && f.specDef){
     const win = a.hitsAt.findIndex(h => f.t >= h && f.t < h + 4);
     const hx0 = f.facing > 0 ? f.x + 14 : f.x - 14 - a.range;
-    // half-height 12 around h=110: box bottom sits at 98px, above the
-    // crouching hurtbox top (96) — a crouch ducks under every hit.
-    return { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - 12, y1: f.y - a.h + 12,
+    // Hiro: half-height 12 around h=110 — box bottom at 98px, above the
+    // crouching hurtbox top (96), so a crouch ducks under every hit.
+    // Mei: boxHalf 30 around h=64 — mid-height, hits crouchers.
+    const half = a.boxHalf || 12;
+    return { x0: hx0, x1: hx0 + a.range, y0: f.y - a.h - half, y1: f.y - a.h + half,
              active: win >= 0 && !a.hitMarks[win], win };
   }
   return null;
@@ -1193,7 +1357,7 @@ function trySpecialHit(f){
 /* ---------------- fighter update ---------------- */
 function integrate(f){
   f.x += f.vx;
-  if (f.y < FLOOR || f.vy < 0){ f.vy += GRAV; f.y += f.vy; }
+  if (f.y < FLOOR || f.vy < 0){ f.vy += GRAV * charOf(f).gravMul; f.y += f.vy; }
   if (f.y >= FLOOR){
     const landed = f.state === 'air' || (f.state === 'special' && f.kind === 'dp') || f.state === 'hitstun' || f.state === 'ko';
     f.y = FLOOR; f.vy = 0;
@@ -1321,7 +1485,7 @@ function updateFighter(f){
     resetChain(f);
     if (!f.thrownDown){
       f.x += f.vx;
-      f.vy += GRAV; f.y += f.vy;
+      f.vy += GRAV * charOf(f).gravMul; f.y += f.vy;
       if (f.y >= FLOOR){
         f.y = FLOOR;
         if (!f.thrownBounced){
@@ -1532,7 +1696,7 @@ function updateFighter(f){
   // jump
   if (f.inp.uP || (f.inp.u && f.t > 2 && f.state !== 'air')){
     f.state = 'air'; f.t = 0; f.atk = null; f.atkT = 0; f.airAtkUsed = false;
-    f.vy = -13.4;
+    f.vy = charOf(f).jumpVy;
     const dir = (f.inp.r ? 1 : 0) - (f.inp.l ? 1 : 0);
     const rel = dir * f.facing; // 1 = toward foe
     f.vx = rel > 0 ? f.facing * 3.6 : rel < 0 ? -f.facing * 3.0 : 0;
@@ -1546,8 +1710,8 @@ function updateFighter(f){
   else {
     const toward = f.facing > 0 ? f.inp.r : f.inp.l;
     const away   = f.facing > 0 ? f.inp.l : f.inp.r;
-    if (toward && !away){ f.state = 'walkf'; f.vx = f.facing * 2.7; }
-    else if (away && !toward){ f.state = 'walkb'; f.vx = -f.facing * 2.3; }
+    if (toward && !away){ f.state = 'walkf'; f.vx = f.facing * charOf(f).walkF; }
+    else if (away && !toward){ f.state = 'walkb'; f.vx = -f.facing * charOf(f).walkB; }
     else { f.state = 'idle'; f.vx = 0; }
   }
   integrate(f);
@@ -1614,7 +1778,7 @@ function cpuThink(){
     if (inc && Math.sign(inc.vx) === Math.sign(f.x - inc.x) && Math.abs(inc.x - f.x) < Math.abs(inc.vx) * PARRY_WINDOW + 8) threat = true;
     if (!threat && foe.state === 'air' && foe.atk && dist < 120 && foe.vy > -2) threat = true;
     if (!threat && foe.state === 'attack' && foe.atk && foe.t >= foe.atk.startup - 2 && dist < 150) threat = true;
-    if (threat && Math.random() < 0.3){
+    if (threat && Math.random() < diff().parryRate){
       inp.parry = true; inp.parryP = true;
       ai.parryHoldUntil = frame + 1;      // a tap, not a hold
       ai.parryRolledFor = frame + 100;    // don't roll again for a while
@@ -1626,11 +1790,12 @@ function cpuThink(){
   // overhead (any jumping attack, or an airborne foe), either guard
   // stops a mid. The CPU reads it right most of the time, not always.
   const foeThreat = (foe.state === 'attack' || foe.state === 'special' || foe.state === 'air') && dist < 210;
-  if (foeThreat && Math.random() < 0.5){
+  if (foeThreat && Math.random() < diff().blockRate){
     ai.blockUntil = frame + 12 + Math.random() * 8;
     const incAtk = foe.atk;
-    if (incAtk && incAtk.low) ai.blockLow = Math.random() < 0.8;            // low coming: crouch-block (usually)
-    else if ((incAtk && incAtk.overhead) || foe.state === 'air') ai.blockLow = Math.random() < 0.15; // overhead coming: stand up (usually)
+    if (foe.state === 'special' && foe.kind === 'shred' && foe.charId === 'hiro') ai.blockLow = Math.random() < diff().lowCorrect; // crouch under the head-height spin
+    else if (incAtk && incAtk.low) ai.blockLow = Math.random() < diff().lowCorrect;            // low coming: crouch-block (usually)
+    else if ((incAtk && incAtk.overhead) || foe.state === 'air') ai.blockLow = Math.random() < (1 - diff().ohCorrect); // overhead coming: stand up (usually)
     else ai.blockLow = Math.random() < 0.4;                                  // mid: either guard works
   }
   if (frame < ai.blockUntil && ACTIONABLE(f.state)){
@@ -1645,7 +1810,7 @@ function cpuThink(){
   if (f.state === 'attack' && f.atk){
     const a = f.atk;
     if (a.contact){
-      if (ai.chainFor !== a.id){ ai.chainFor = a.id; ai.chainWill = Math.random() < 0.6; }
+      if (ai.chainFor !== a.id){ ai.chainFor = a.id; ai.chainWill = Math.random() < diff().chainRate; }
       if (ai.chainWill){
         const limb = a.key[2]; // 'P' or 'K'
         if (a.key[0] === 'c') inp.d = true; // keep the same stance through the chain
@@ -1663,7 +1828,7 @@ function cpuThink(){
     return;
   }
   // anti-air: player jumping in close
-  if (foe.y < FLOOR - 46 && foe.state === 'air' && dist < 135 && frame >= f.dpCd && ACTIONABLE(f.state) && Math.random() < 0.55){
+  if (foe.y < FLOOR - 46 && foe.state === 'air' && dist < 135 && frame >= f.dpCd && ACTIONABLE(f.state) && Math.random() < diff().antiAir){
     startDP(f, Math.random() < 0.35 ? 'H' : 'M'); return;
   }
   // jump-in attack timing — mix air normals
@@ -1678,7 +1843,7 @@ function cpuThink(){
   if (!ACTIONABLE(f.state)) return;
 
   if (frame >= ai.nextThink){
-    ai.nextThink = frame + 11 + Math.floor(Math.random() * 13);
+    ai.nextThink = frame + diff().thinkMin + Math.floor(Math.random() * diff().thinkVar);
     const lowHp = f.hp < 300;
     const r = Math.random();
     if (dist > 430)      ai.plan = r < 0.55 ? 'approach' : r < 0.85 ? 'fireball' : 'jumpin';
@@ -1686,8 +1851,25 @@ function cpuThink(){
     else if (dist > 78)  ai.plan = r < 0.45 ? 'approach' : r < 0.7 ? 'poke' : r < 0.85 ? 'shred' : 'retreat';
     else                 ai.plan = r < 0.5 ? 'strike' : r < 0.64 ? 'lowpoke' : r < 0.78 ? 'throw' : 'retreat';
     if (lowHp && Math.random() < 0.35) ai.plan = 'retreat';
+    // Beginner hesitates and drops plans; Hard presses advantages
+    if (Math.random() < diff().mistake && ['approach','fireball','shred','jumpin','poke'].includes(ai.plan))
+      ai.plan = Math.random() < 0.6 ? 'wait' : 'retreat';
+    if (diff().id === 'hard' && (ai.plan === 'wait' || ai.plan === 'retreat') && Math.random() < 0.5)
+      ai.plan = 'approach';
   }
 
+  // Hard: punish unsafe moves — a whiffed/blocked special's recovery,
+  // parry-fail, parry-stun — with a heavy or a dash-in poke
+  if (diff().punish && ACTIONABLE(f.state) && frame >= ai.nextThink &&
+      (foe.state === 'recover' || foe.state === 'parryfail' || foe.state === 'parried' ||
+       (foe.state === 'special' && foe.kind === 'shred' && foe.shredBlocked)) && dist < 230){
+    ai.nextThink = frame + 34;
+    if (dist < 105){ inp.d = Math.random() < 0.4; inp.hkP = true; }
+    else if (dist < 165){ inp.mkP = true; }
+    else startDash(f, true);
+    ai.plan = 'approach';
+    return;
+  }
   // punish a turtling or parry-happy player with a throw when in range —
   // throws beat block and parry, and the CPU wants the player to learn it
   if (dist < THROW.range && frame >= ai.nextThink && (foe.state === 'parry' || foe.state === 'parryfail' || isBlockingPose(foe)) && Math.random() < 0.6){
@@ -1709,7 +1891,11 @@ function cpuThink(){
       if (frame >= f.fbCd && !projectiles.some(p => p.owner === f)){ startFireball(f, rndStr()); ai.plan = 'approach'; }
       else setDir(true, true);
       break;
-    case 'shred': startShredder(f, rndStr()); ai.plan = 'approach'; break;
+    case 'shred':
+      // Mei's Lightning Legs only reach ~110px — walk in first if farther
+      if (f.charId === 'mei' && dist > 112) setDir(true, true);
+      else { startShredder(f, rndStr()); ai.plan = 'approach'; }
+      break;
     case 'jumpin':
       if (frame >= f.jumpCd){
         f.jumpCd = frame + 150; ai.didAirAtk = false;
@@ -1719,7 +1905,7 @@ function cpuThink(){
     case 'poke':   inp[rndStr().toLowerCase() + 'kP'] = true; ai.plan = 'wait'; break;
     case 'lowpoke': inp.d = true; inp[rndStr().toLowerCase() + 'kP'] = true; ai.plan = 'wait'; break;
     case 'strike': {
-      const opts = ['lpP','mpP','hpP','lkP','mkP','hkP'];
+      const opts = f.charId === 'mei' ? ['lkP','mkP','hkP','lkP','mkP','lpP'] : ['lpP','mpP','hpP','lkP','mkP','hkP'];
       inp[opts[Math.floor(Math.random() * opts.length)]] = true;
       ai.plan = 'wait'; break;
     }
@@ -1729,7 +1915,7 @@ function cpuThink(){
 /* ---------------- round / match flow ---------------- */
 function resetFighter(f, x){
   f.x = x; f.y = FLOOR; f.vx = 0; f.vy = 0;
-  f.hp = 1000; f.dispHp = 1000;
+  f.hp = charOf(f).maxHp; f.dispHp = f.hp;
   f.state = 'idle'; f.t = 0; f.atk = null; f.specDef = null; f.shredBlocked = false; f.airAtkUsed = false; f.buf = []; f.lastSym = 'n';
   f.facing = x < WORLD_W/2 ? 1 : -1;
   f.fbCd = 0; f.dpCd = 0; f.jumpCd = 0;
@@ -1777,7 +1963,8 @@ function startTraining(){
   suddenDeath = false; matchDraw = false;
   resetFighter(P1, 540); resetFighter(CPU, 900);
   snapCamera();
-  CPU.hp = 1000; CPU.dispHp = 1000;
+  CPU.hp = charOf(CPU).maxHp; CPU.dispHp = CPU.hp;
+  trainLastMove = null;
   projectiles = []; particles = []; floaters = []; shockwaves = [];
   timerFrames = 99 * 60;
   pendingRoundWinner = null;
@@ -1797,17 +1984,43 @@ function exitTraining(){
   if (sb) sb.textContent = '▶ Start Match';
   updateTrainingButtons();
 }
+/* Character select sits between the title and both modes:
+   title -> Start Match / Training Mode -> select -> fight / training.
+   P1 picks a character; the CPU (or training dummy) is the other one.
+   Rematch skips select and keeps the same pairing; going back to the
+   title (Exit Training / Esc on select) resets to the pick flow. */
+function openSelect(mode){
+  audio();
+  pendingMode = mode;
+  selectIdx = Math.max(0, CHAR_ORDER.indexOf(p1CharId));
+  trainingMode = false;
+  updateTrainingButtons();
+  gameState = 'select'; stateT = 0;
+}
+function confirmSelect(){
+  audio();
+  applyCharacters(CHAR_ORDER[selectIdx]);
+  if (pendingMode === 'training'){ startTraining(); return; }
+  startMatch();
+  document.getElementById('startBtn').textContent = '↻ Restart Match';
+}
+function cancelSelect(){
+  trainingMode = false;
+  updateTrainingButtons();
+  gameState = 'title'; stateT = 0;
+}
 function userStart(){
   audio();
   if (trainingMode) return; // Enter / canvas tap does nothing in training — use Exit Training
-  if (gameState === 'title' || gameState === 'matchEnd') startMatch();
+  if (gameState === 'title') openSelect('match');
+  else if (gameState === 'matchEnd'){ startMatch(); document.getElementById('startBtn').textContent = '↻ Restart Match'; } // rematch: same characters
 }
 document.getElementById('startBtn').addEventListener('click', ()=>{
   audio();
-  startMatch();
-  document.getElementById('startBtn').textContent = '↻ Restart Match';
+  if (gameState === 'title') openSelect('match');
+  else { startMatch(); document.getElementById('startBtn').textContent = '↻ Restart Match'; }
 });
-document.getElementById('trainingBtn').addEventListener('click', startTraining);
+document.getElementById('trainingBtn').addEventListener('click', ()=> openSelect('training'));
 document.getElementById('exitTrainingBtn').addEventListener('click', exitTraining);
 
 function endRound(winner, reason){
@@ -1865,6 +2078,10 @@ function decideRoundEnd(){
 function stepGame(){
   stateT++;
   updateCamera();
+  if (gameState === 'select'){
+    P1.inp = blankInp(); CPU.inp = blankInp();
+    return;
+  }
   if (gameState === 'intro'){
     P1.inp = blankInp(); CPU.inp = blankInp();
     if (stateT === 78) sfx.bell();
@@ -1882,7 +2099,7 @@ function stepGame(){
     updateFighter(P1); updateFighter(CPU);
     separate();
     updateProjectiles();
-    CPU.hp = 1000; CPU.dispHp = 1000; // infinite health, pinned every frame
+    CPU.hp = charOf(CPU).maxHp; CPU.dispHp = CPU.hp; // infinite health, pinned every frame
     if (CPU.state === 'ko'){ CPU.state = 'idle'; CPU.t = 0; }
     pendingRoundWinner = null;
     return;
@@ -2155,7 +2372,7 @@ const SPRITES = {};
 /* Which sprite (if any) replaces the canvas fighter for this frame?
    P1 only, and only the four trial animations. */
 function spriteFor(f){
-  if (f.isCPU) return null;
+  if (f.isCPU || f.charId !== 'hiro') return null; // Blender sheets are Hiro; Mei is drawn
   if (f.state === 'idle') return { key: 'idle', idx: Math.floor(frame / 2) % SPRITES.idle.frames };
   if (f.state === 'walkf') return { key: 'walk', idx: Math.floor(f.t / 2) % SPRITES.walk.frames };
   if (f.state === 'attack' && f.atk && (f.atk.key === 'sLP' || f.atk.key === 'sHK')){
@@ -2214,8 +2431,8 @@ function drawFighter(f){
   if (f.state === 'ko'){
     ctx.translate(0, -6); ctx.rotate(-Math.PI / 2 + 0.06);
   }
-  if (f.state === 'special' && f.kind === 'shred'){
-    ctx.translate(0, -66); ctx.rotate(f.t * 0.62);
+  if (f.state === 'special' && f.kind === 'shred' && f.charId === 'hiro'){
+    ctx.translate(0, -66); ctx.rotate(f.t * 0.62); // Hiro's spin; Mei's legs stay grounded
     ctx.translate(0, 66);
   }
   if (f.state === 'thrown'){
@@ -2223,8 +2440,10 @@ function drawFighter(f){
     else if (f.y < FLOOR) ctx.rotate(-0.95); // tumbling through the toss arc
   }
 
-  const skin = '#e8b08a', skinD = shade(skin, 0.8), skinL = shade(skin, 1.09);
-  const shirt = '#f0ede6', hair = '#17120d';
+  const isMei = f.charId === 'mei';
+  const skin = isMei ? '#f0c39c' : '#e8b08a', skinD = shade(skin, 0.8), skinL = shade(skin, 1.09);
+  const shirt = isMei ? '#f6ead8' : '#f0ede6', hair = isMei ? '#241611' : '#17120d';
+  const limbW = isMei ? 0.8 : 1; // slimmer limbs, longer legs (hipH below)
   const suit = f.suit, pants = f.pants, tie = f.tie;
   const suitD = shade(suit, 0.76), suitL = shade(suit, 1.14);
   const pantsD = shade(pants, 0.78), pantsL = shade(pants, 1.08);
@@ -2233,7 +2452,7 @@ function drawFighter(f){
 
   /* ---------- posture: hip height, lean, bob, twist ---------- */
   const crouchPose = f.crouching || st === 'crouch' || st === 'recover' || (st === 'attack' && a && a.key[0] === 'c');
-  let hipH = crouchPose ? 58 : 84;
+  let hipH = crouchPose ? (isMei ? 62 : 58) : (isMei ? 90 : 84);
   let lean = crouchPose ? 8 : 3;
   let bob = 0, swayX = 0, headDX = 0, headDY = 0, twist = 0;
   if (st === 'idle'){ bob = Math.sin(frame * 0.10 + ph) * 2.4; swayX = Math.sin(frame * 0.055 + ph) * 1.4; lean = 4; }
@@ -2300,9 +2519,9 @@ function drawFighter(f){
 
   /* ---------- the rig ---------- */
   const hip = { x: swayX * 0.5 + twist * 0.3, y: -hipH + bob };
-  const sho = { x: hip.x + lean, y: hip.y - 54 };
-  const shF = { x: sho.x + 12 - twist * 0.45, y: sho.y + 2 };          // lead shoulder
-  const shB = { x: sho.x - 13 + twist * 0.8, y: sho.y + 4 - twist * 0.12 }; // rear shoulder, rolls forward on a cross
+  const sho = { x: hip.x + lean, y: hip.y - (isMei ? 50 : 54) };
+  const shF = { x: sho.x + (isMei ? 9 : 12) - twist * 0.45, y: sho.y + 2 };          // lead shoulder
+  const shB = { x: sho.x - (isMei ? 10 : 13) + twist * 0.8, y: sho.y + 4 - twist * 0.12 }; // rear shoulder, rolls forward on a cross
   const headC = { x: sho.x + 5 + headDX, y: sho.y - 15 + headDY };
   const hipF = { x: hip.x + 7, y: hip.y + 3 }, hipB = { x: hip.x - 8, y: hip.y + 3 };
 
@@ -2326,7 +2545,18 @@ function drawFighter(f){
     if (kickRear) bShoeAng = kickShoeAng; else fShoeAng = kickShoeAng;
   }
   if (st === 'special' && f.kind === 'shred' && sd && t >= sd.startup - 2){
-    fFoot = { x: 48, y: -56 }; bFoot = { x: -18, y: -28 }; fShoeAng = -0.3;   // one leg whipped out inside the spin
+    if (isMei){
+      // Lightning Legs: alternating blurred extensions at mid height
+      const alt = Math.floor(t / 3) % 2 === 0;
+      fFoot = alt ? { x: 64, y: -60 } : { x: 30, y: -34 };
+      bFoot = alt ? { x: 26, y: -30 } : { x: 58, y: -48 };
+      fShoeAng = -0.35; bShoeAng = -0.35;
+    } else {
+      fFoot = { x: 48, y: -56 }; bFoot = { x: -18, y: -28 }; fShoeAng = -0.3;   // one leg whipped out inside the spin
+    }
+  }
+  if (isMei && st === 'special' && f.kind === 'dp' && sd && t > sd.startup){
+    fFoot = { x: 30, y: -122 }; bFoot = { x: -10, y: -34 }; fShoeAng = -0.9; // Escalation Kick: lead leg spears skyward
   }
   let fKnee = { x: (hipF.x + fFoot.x) / 2 + 7, y: (hipF.y + fFoot.y) / 2 + 2 };
   let bKnee = { x: (hipB.x + bFoot.x) / 2 + 5, y: (hipB.y + bFoot.y) / 2 + 2 };
@@ -2429,24 +2659,33 @@ function drawFighter(f){
     }
   }
   if (st === 'special' && f.kind === 'shred' && sd && t >= sd.startup - 2){
-    fHand = { x: 36, y: sho.y - 4 }; fElb = { x: 26, y: sho.y + 8 };
-    bHand = { x: -32, y: sho.y + 4 }; bElb = { x: -24, y: sho.y + 10 };
+    if (isMei){ // guard stays up while the legs do the work
+      fHand = { x: 27, y: sho.y + 2 }; fElb = { x: 20, y: sho.y + 20 };
+      bHand = { x: 14, y: sho.y + 8 }; bElb = { x: 4, y: sho.y + 24 };
+    } else {
+      fHand = { x: 36, y: sho.y - 4 }; fElb = { x: 26, y: sho.y + 8 };
+      bHand = { x: -32, y: sho.y + 4 }; bElb = { x: -24, y: sho.y + 10 };
+    }
+  }
+  if (isMei && st === 'special' && f.kind === 'dp' && sd && t > sd.startup + 1){
+    fHand = { x: -14, y: sho.y + 26 }; fElb = { x: -4, y: sho.y + 22 }; // arms sweep down as the kick rises
+    bHand = { x: 18, y: sho.y + 18 }; bElb = { x: 10, y: sho.y + 30 };
   }
   if (!fElb) fElb = { x: (shF.x + fHand.x) / 2 - 2, y: (shF.y + fHand.y) / 2 + 19 };
   if (!bElb) bElb = { x: (shB.x + bHand.x) / 2 - 3, y: (shB.y + bHand.y) / 2 + 19 };
 
   /* ---------- draw: back arm, back leg, torso, head, front leg, front arm ---------- */
   function drawArm(sh, elb, hand, sleeve, fore){
-    seg(sh.x, sh.y, elb.x, elb.y, 15.5, 12, sleeve);                       // upper arm in the jacket sleeve
+    seg(sh.x, sh.y, elb.x, elb.y, 15.5 * limbW, 12 * limbW, sleeve);       // upper arm in the jacket sleeve
     const bp = { x: lerp(sh.x, elb.x, 0.38), y: lerp(sh.y, elb.y, 0.38) - 2 };
     ctx.fillStyle = sleeve; ctx.beginPath(); ctx.arc(bp.x, bp.y, 8.2, 0, Math.PI * 2); ctx.fill(); // deltoid / bicep mass
     ctx.fillStyle = shirt; ctx.beginPath(); ctx.arc(elb.x, elb.y, 7.6, 0, Math.PI * 2); ctx.fill(); // rolled cuff
-    seg(elb.x, elb.y, hand.x, hand.y, 12, 9, fore);                        // bare forearm
+    seg(elb.x, elb.y, hand.x, hand.y, 12 * limbW, 9 * limbW, fore);        // bare forearm
     fist(hand.x, hand.y, 7, fore, shade('#e8b08a', 0.8));
   }
   function drawLeg(hipJ, knee, foot, ang, cloth, clothD){
-    seg(hipJ.x, hipJ.y, knee.x, knee.y, 17, 12.5, cloth);                  // thigh
-    seg(knee.x, knee.y, foot.x, foot.y - 3, 12, 9, clothD);                // shin to the ankle
+    seg(hipJ.x, hipJ.y, knee.x, knee.y, 17 * limbW, 12.5 * limbW, cloth);  // thigh
+    seg(knee.x, knee.y, foot.x, foot.y - 3, 12 * limbW, 9 * limbW, clothD); // shin to the ankle
     shoe(foot.x + 2, foot.y - 1, ang);
   }
 
@@ -2492,6 +2731,12 @@ function drawFighter(f){
   ctx.beginPath();
   ctx.moveTo(sho.x + 1, sho.y - 1); ctx.lineTo(sho.x + 12, sho.y + 5); ctx.lineTo(sho.x + 3, sho.y + 25); ctx.lineTo(sho.x - 3, sho.y + 7);
   ctx.closePath(); ctx.fill();
+  if (isMei){ // pencil skirt over the hips
+    poly([{ x: hip.x - 10, y: hip.y - 8 }, { x: hip.x + 9, y: hip.y - 9 },
+          { x: hip.x + 13, y: hip.y + 16 }, { x: hip.x - 13, y: hip.y + 17 }], shade(suit, 0.92));
+    ctx.strokeStyle = 'rgba(255,178,92,.5)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(hip.x - 13, hip.y + 17); ctx.lineTo(hip.x + 13, hip.y + 16); ctx.stroke();
+  }
   const tieSwing = Math.sin(frame * 0.07 + (f.isCPU ? 1 : 0)) * (f.state === 'air' || (f.state === 'special' && f.kind === 'dp') ? 9 : 2.5);
   ctx.fillStyle = tie;
   ctx.beginPath();
@@ -2500,6 +2745,7 @@ function drawFighter(f){
   ctx.lineTo(sho.x + 6 + tieSwing, sho.y + 30);
   ctx.lineTo(sho.x + 2 + tieSwing * 0.4, sho.y + 15);
   ctx.closePath(); ctx.fill();
+  if (isMei){ ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(sho.x + 6, sho.y + 4, 3.2, 0, Math.PI * 2); ctx.fill(); }
   // lapel fold lines
   ctx.strokeStyle = suitD; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(sho.x + 11, sho.y + 6); ctx.lineTo(sho.x + 5, sho.y + 22); ctx.stroke();
@@ -2517,6 +2763,17 @@ function drawFighter(f){
   ctx.beginPath(); ctx.arc(headC.x - 1, headC.y - 3, 12.8, Math.PI * 1.0, Math.PI * 2.02); ctx.fill();
   poly([{ x: headC.x - 13, y: headC.y - 4 }, { x: headC.x + 11, y: headC.y - 10 }, { x: headC.x + 12.5, y: headC.y - 3 }, { x: headC.x + 3, y: headC.y - 6 }, { x: headC.x - 8, y: headC.y - 3 }], hair);
   ctx.fillRect(headC.x - 13.5, headC.y - 5, 4.5, 9); // sideburn
+  if (isMei){ // twin hair buns with gold ties
+    for (const bx of [headC.x - 11, headC.x + 10]){
+      ctx.fillStyle = hair;
+      ctx.beginPath(); ctx.arc(bx, headC.y - 11, 6.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8b13c';
+      ctx.beginPath(); ctx.arc(bx, headC.y - 11, 2.1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = hair; // fringe
+    poly([{ x: headC.x - 11, y: headC.y - 7 }, { x: headC.x + 12, y: headC.y - 8 },
+          { x: headC.x + 11, y: headC.y - 3.5 }, { x: headC.x - 9, y: headC.y - 3 }], hair);
+  }
   ctx.strokeStyle = 'rgba(255,178,92,.4)'; ctx.lineWidth = 1.8; // rim light on the hair's back edge
   ctx.beginPath(); ctx.arc(headC.x - 1, headC.y - 3, 12.8, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke();
   // brow + eye: set, determined; the brow drops when he commits to a heavy
@@ -2573,6 +2830,18 @@ function drawProjectiles(){
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(Math.sin(p.t * 0.3) * 0.08);
+    if (p.kind === 'sticky'){ // Mei's sticky note: pink square, scribbled lines
+      ctx.rotate(Math.sin(p.t * 0.22) * 0.16);
+      ctx.shadowColor = '#ff7ab8'; ctx.shadowBlur = 15;
+      ctx.fillStyle = '#ffd7ea';
+      rr(-13, -13, 26, 26, 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ff9ecb'; ctx.fillRect(-13, -13, 26, 6);
+      ctx.strokeStyle = '#b04a7d'; ctx.lineWidth = 1.6;
+      for (let i = 0; i < 3; i++){ ctx.beginPath(); ctx.moveTo(-8, -2 + i * 5); ctx.lineTo(8 - i * 3, -2 + i * 5); ctx.stroke(); }
+      ctx.restore();
+      continue;
+    }
     ctx.shadowColor = '#ffb02e'; ctx.shadowBlur = 16;
     ctx.fillStyle = '#fff6da';
     rr(-17, -11, 34, 22, 3); ctx.fill();
@@ -2632,7 +2901,8 @@ function drawBar(f, x, flip){
   else f.dispHp = f.hp;
   ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(x - 3, 25, bw + 6, bh + 6, 5); ctx.fill();
   ctx.fillStyle = '#3d1420'; ctx.fillRect(x, 28, bw, bh);
-  const gw = bw * (f.dispHp / 1000), hw = bw * (f.hp / 1000);
+  const maxHp = charOf(f).maxHp;
+  const gw = bw * (f.dispHp / maxHp), hw = bw * (f.hp / maxHp);
   ctx.fillStyle = '#e5484d';
   ctx.fillRect(flip ? x + bw - gw : x, 28, gw, bh);
   const grad = ctx.createLinearGradient(0, 28, 0, 48);
@@ -2643,10 +2913,10 @@ function drawBar(f, x, flip){
   ctx.font = '700 17px "Barlow Condensed", sans-serif';
   ctx.fillStyle = '#ece9e0';
   ctx.textAlign = flip ? 'right' : 'left';
-  ctx.fillText('HIRO TANAKA', flip ? x + bw : x, 20);
+  ctx.fillText(charOf(f).name.toUpperCase(), flip ? x + bw : x, 20);
   ctx.font = '600 11px "Barlow", sans-serif';
   ctx.fillStyle = f.isCPU ? '#ff9a9e' : '#9fd8ff';
-  ctx.fillText(f.isCPU ? (trainingMode ? 'DUMMY · BURGUNDY · ∞ HP' : 'CPU · BURGUNDY') : 'P1 · NAVY', flip ? x + bw : x, 62);
+  ctx.fillText(f.isCPU ? (trainingMode ? 'DUMMY · ∞ HP' : 'CPU · ' + charOf(f).title.toUpperCase()) : 'P1 · ' + charOf(f).title.toUpperCase(), flip ? x + bw : x, 62);
   // round pips (hidden in training — there are no rounds)
   for (let i = 0; i < (trainingMode ? 0 : 2); i++){
     const px = flip ? x + bw - 10 - i * 22 : x + 10 + i * 22;
@@ -2695,7 +2965,7 @@ function drawHUD(){
   ctx.fillStyle = secs <= 10 && gameState === 'fight' ? '#ff6b6f' : '#ece9e0';
   ctx.fillText(secs, W / 2, 55);
   ctx.font = '600 11px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.55)';
-  ctx.fillText(suddenDeath ? 'SUDDEN DEATH' : ('ROUND ' + round), W / 2, 84);
+  ctx.fillText((suddenDeath ? 'SUDDEN DEATH' : ('ROUND ' + round)) + ' · ' + diff().label.toUpperCase(), W / 2, 84);
 }
 
 /* ------- announcements & overlays ------- */
@@ -2709,7 +2979,76 @@ function bigText(txt, y, size, color, scale){
   ctx.fillStyle = color; ctx.fillText(txt, 0, 0);
   ctx.restore();
 }
+
+/* ------- character select ------- */
+function drawSelect(){
+  ctx.fillStyle = 'rgba(4,6,10,.72)'; ctx.fillRect(0, 0, W, H);
+  bigText('CHOOSE YOUR FIGHTER', 74, 54, '#ece9e0', 1);
+  ctx.font = '600 16px "Barlow", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffcf6b';
+  ctx.fillText(pendingMode === 'training'
+    ? 'TRAINING MODE — the dummy is the other character'
+    : 'START MATCH — the CPU plays the other character', W / 2, 104);
+  CHAR_ORDER.forEach((cid, i) => {
+    const c = CHARACTERS[cid], card = SELECT_CARDS[i], sel = i === selectIdx;
+    ctx.fillStyle = sel ? 'rgba(36,48,72,.95)' : 'rgba(16,21,33,.92)';
+    rr(card.x, card.y, card.w, card.h, 12); ctx.fill();
+    ctx.strokeStyle = sel ? '#ffb02e' : 'rgba(154,167,181,.4)';
+    ctx.lineWidth = sel ? 3.5 : 1.5;
+    rr(card.x, card.y, card.w, card.h, 12); ctx.stroke();
+    // live-drawn preview (drawn rig for both — Hiro's sprites are in-fight only)
+    const prev = makeFighter(card.x + card.w / 2, c.palette.p1.suit, c.palette.p1.pants, c.palette.p1.tie, true, 'CPU');
+    applyCharToFighter(prev, cid, 'p1');
+    prev.y = card.y + 182; prev.facing = i === 0 ? 1 : -1; prev.state = 'idle'; prev.t = frame;
+    drawFighter(prev);
+    ctx.textAlign = 'center';
+    ctx.font = '800 34px "Barlow Condensed", sans-serif';
+    ctx.fillStyle = sel ? '#ffb02e' : '#ece9e0';
+    ctx.fillText(c.name.toUpperCase(), card.x + card.w / 2, card.y + 216);
+    ctx.font = '600 14px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.75)';
+    ctx.fillText('“' + c.title + '” · ' + c.role + ' · ' + c.maxHp + ' HP', card.x + card.w / 2, card.y + 238);
+    // stat pips
+    const names = Object.keys(c.stats);
+    names.forEach((sn, j) => {
+      const sx = card.x + 34 + j * 82, sy = card.y + 252;
+      ctx.textAlign = 'left';
+      ctx.font = '700 11px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.6)';
+      ctx.fillText(sn.toUpperCase(), sx, sy);
+      for (let k = 0; k < 5; k++){
+        ctx.fillStyle = k < c.stats[sn] ? (sel ? '#ffb02e' : '#9aa7b5') : 'rgba(255,255,255,.14)';
+        ctx.fillRect(sx + k * 13, sy + 6, 10, 6);
+      }
+    });
+    ctx.textAlign = 'center';
+    ctx.font = '500 13px "Barlow", sans-serif'; ctx.fillStyle = 'rgba(236,233,224,.8)';
+    ctx.fillText(c.fbName + ' · ' + c.dpName + ' · ' + c.shName, card.x + card.w / 2, card.y + card.h - 14);
+    if (sel){
+      ctx.font = '800 17px "Barlow Condensed", sans-serif'; ctx.fillStyle = '#ffb02e';
+      ctx.fillText('▶ SELECTED', card.x + card.w / 2, card.y + 26);
+    }
+  });
+  if (pendingMode === 'match'){
+    ctx.font = '700 13px "Barlow", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(236,233,224,.65)';
+    ctx.fillText('CPU DIFFICULTY (↑ / ↓)', W / 2, 432);
+    DIFFICULTIES.forEach((d, i) => {
+      const pill = DIFF_PILLS[i], sel = i === diffIdx;
+      ctx.fillStyle = sel ? '#ffb02e' : 'rgba(16,21,33,.92)';
+      rr(pill.x, pill.y, pill.w, pill.h, 18); ctx.fill();
+      ctx.strokeStyle = sel ? '#ffd34d' : 'rgba(154,167,181,.45)'; ctx.lineWidth = sel ? 2.5 : 1.5;
+      rr(pill.x, pill.y, pill.w, pill.h, 18); ctx.stroke();
+      ctx.font = '800 19px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = sel ? '#14100a' : '#ece9e0';
+      ctx.fillText(d.label.toUpperCase(), pill.x + pill.w / 2, pill.y + 24);
+    });
+  }
+  const pulse = 0.75 + Math.sin(frame * 0.08) * 0.25;
+  ctx.globalAlpha = pulse;
+  bigText('◀ ▶ CHARACTER · ENTER TO FIGHT · OR TAP A CARD', 512, 27, '#ffb02e', 1);
+  ctx.globalAlpha = 1;
+}
 function drawAnnounce(){
+  if (gameState === 'select'){ drawSelect(); return; }
   if (gameState === 'intro'){
     if (stateT < 70){
       const s = stateT < 8 ? 0.6 + stateT * 0.06 : 1;
@@ -2728,7 +3067,7 @@ function drawAnnounce(){
     ctx.fillStyle = 'rgba(236,233,224,.9)';
     if (stateT > 50){
       if (draw) ctx.fillText('DRAW', W / 2, 286);
-      else ctx.fillText((lastRoundWinner.isCPU ? 'CPU' : 'P1') + ' takes the round', W / 2, 286);
+      else ctx.fillText(charOf(lastRoundWinner).name + ' takes the round', W / 2, 286);
     }
   }
   if (gameState === 'title'){
@@ -2739,8 +3078,8 @@ function drawAnnounce(){
     ctx.fillText('CLOCK IN. FIGHT OUT.', W / 2, 244);
     ctx.fillStyle = 'rgba(236,233,224,.92)';
     ctx.font = '500 17px "Barlow", sans-serif';
-    ctx.fillText('You are Hiro Tanaka — the office shoto. Six buttons, three specials in three strengths.', W / 2, 286);
-    ctx.fillText('Beat your burgundy mirror in a best-of-3. Two guards, used separately.', W / 2, 308);
+    ctx.fillText('Pick your fighter: Hiro Tanaka, the office shoto — or Mei Chen, the kick specialist.', W / 2, 286);
+    ctx.fillText('The CPU plays the other character in a best-of-3. Two guards, used separately.', W / 2, 308);
     ctx.fillText('Hold away: standing stops overheads and mids, crouch stops lows and mids.', W / 2, 330);
     ctx.fillText('Equal HP at time-up, or a same-frame double KO, draws the round. Tied after 3 rounds: one sudden-death round.', W / 2, 352);
     ctx.fillText('Chain on hit or block: Light ×3 (spam jab / light kick) → Medium → Heavy → Special.', W / 2, 374);
@@ -2748,7 +3087,7 @@ function drawAnnounce(){
     ctx.fillText('LP+LK throws — beats block and parry. Double-tap a direction to dash.', W / 2, 418);
     const pulse = 0.75 + Math.sin(frame * 0.08) * 0.25;
     ctx.globalAlpha = pulse;
-    bigText('PRESS ENTER OR TAP TO START', 446, 34, '#ffb02e', 1);
+    bigText('PRESS ENTER OR TAP — CHOOSE YOUR FIGHTER', 446, 34, '#ffb02e', 1);
     ctx.globalAlpha = 1;
   }
   if (gameState === 'matchEnd'){
@@ -2762,8 +3101,8 @@ function drawAnnounce(){
       const winner = P1.wins > CPU.wins ? P1 : CPU;
       bigText(winner.isCPU ? 'CPU WINS' : 'YOU WIN!', 216, 92, winner.isCPU ? '#ff9a9e' : '#ffb02e', 1);
       ctx.fillText(winner.isCPU
-        ? 'The burgundy mirror keeps the corner office. Run it back?'
-        : 'Tanaka takes the match — and the corner office.', W / 2, 262);
+        ? charOf(winner).name + ' keeps the corner office. Run it back?'
+        : charOf(winner).name + ' takes the match — and the corner office.', W / 2, 262);
     }
     ctx.fillText('Rounds:  P1 ' + P1.wins + ' — ' + CPU.wins + ' CPU', W / 2, 292);
     const pulse = 0.75 + Math.sin(frame * 0.08) * 0.25;
@@ -2807,11 +3146,11 @@ let trainLastMove = null; // {def, key, t, live} — persists after the move end
 function trainMoveInfo(){
   const f = P1;
   if (f.state === 'attack' && f.atk)
-    return { def: ATK[f.atk.key], key: f.atk.key, t: f.t, live: true };
+    return { def: atkOf(f)[f.atk.key], key: f.atk.key, t: f.t, live: true };
   if (f.state === 'air' && f.atk)
-    return { def: ATK[f.atk.key], key: f.atk.key, t: f.atkT, live: true };
+    return { def: atkOf(f)[f.atk.key], key: f.atk.key, t: f.atkT, live: true };
   if (f.state === 'special' && f.specDef){
-    const key = Object.keys(SPECIALS).find(k => SPECIALS[k] === f.specDef);
+    const key = Object.keys(specOf(f)).find(k => specOf(f)[k] === f.specDef);
     return { def: f.specDef, key, t: f.t, live: true };
   }
   if (f.state === 'throw')
